@@ -1,0 +1,1650 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E5C4A">
+<title>SHAMS BARON · نظام تشغيل وأرباح المطاعم</title>
+<meta name="description" content="تشغيل المطعم، تكلفة الطبق، القوالب التشغيلية ونماذج الواتساب في منصة واحدة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --ink:#121714;
+  --ink-2:#3B4440;
+  --muted:#78827D;
+  --line:#E7E9E4;
+  --line-2:#D8DBD5;
+  --bg:#F7F7F3;
+  --card:#FFFFFF;
+  --accent:#0E5C4A;
+  --accent-2:#0A473A;
+  --accent-soft:#EAF2EE;
+  --warn:#A9650B;
+  --warn-soft:#FBF1E2;
+  --bad:#A82B22;
+  --bad-soft:#FBEAE8;
+  --good:#0E5C4A;
+  --r:18px;
+  --shadow:0 1px 2px rgba(18,23,20,.04),0 8px 24px rgba(18,23,20,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:16px;color:inherit}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(247,247,243,.92);backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  display:flex;align-items:center;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
+.mark svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:15px;letter-spacing:.14em;font-weight:700;line-height:1.1}
+.brand span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.icon-btn svg{width:18px;height:18px;stroke:var(--ink-2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- layout ---------- */
+main{padding:14px 14px 8px;max-width:720px;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.tight{padding:14px}
+.h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.h h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}
+.h .sub{font-size:12.5px;color:var(--muted)}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;color:var(--muted);font-weight:600;margin:0 0 6px}
+p.lead{margin:0 0 12px;color:var(--ink-2);font-size:14px;line-height:1.65}
+.muted{color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:14px -16px;border:0}
+
+/* methodology strip */
+.method{display:flex;align-items:center;gap:6px;overflow:auto;padding:2px 0 2px;margin:0 0 12px;scrollbar-width:none}
+.method::-webkit-scrollbar{display:none}
+.method i{font-style:normal;font-size:11.5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;font-weight:600}
+.method i.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.method em{font-style:normal;color:var(--line-2);font-size:11px}
+
+/* ---------- forms ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:5px}
+.in{
+  width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;
+  padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.in.sm{padding:8px 10px;font-size:15px;border-radius:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:#EFF1EC;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* ingredient rows */
+.ing{border-bottom:1px solid var(--line);padding:11px 0}
+.ing:last-of-type{border-bottom:0}
+.ing-top{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.ing-top input{flex:1}
+.ing-bottom{display:grid;grid-template-columns:1fr 84px 1fr 72px;gap:6px}
+.ing input,.ing select{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:9px 8px;font-size:14px;min-width:0;background:#fff;color:var(--ink)}
+.ing select{-webkit-appearance:none;appearance:none;text-align:center;padding-left:20px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2378827D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 7px center}
+.ing input:focus,.ing select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ing .del{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 4px;flex:none}
+.ing-head{display:none}
+.add{width:100%;border:1px dashed var(--line-2);background:#fff;border-radius:12px;padding:10px;color:var(--accent);font-weight:600;font-size:14px;margin-top:10px}
+
+/* results */
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:2px 0 6px}
+.big .v{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1}
+.big .u{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kpi{background:#FBFBF8;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.kpi .v{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+
+/* diagnosis */
+.diag{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.diag svg{width:18px;height:18px;flex:none;margin-top:2px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.diag.ok{background:var(--accent-soft);color:var(--accent-2)}
+.diag.ok svg{stroke:var(--accent)}
+.diag.warn{background:var(--warn-soft);color:#7A4A07}
+.diag.warn svg{stroke:var(--warn)}
+.diag.bad{background:var(--bad-soft);color:#7C1F18}
+.diag.bad svg{stroke:var(--bad)}
+
+/* templates */
+.chips{display:flex;gap:6px;overflow:auto;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink-2)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tpl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:8px;width:100%;text-align:start}
+.tpl .ring{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F1F3EE;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.tpl .ring.done{background:var(--accent);color:#fff}
+.tpl .tt{flex:1;min-width:0}
+.tpl .tt b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.tpl .tt span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl .arr{color:var(--line-2);font-size:18px}
+
+/* checklist sheet */
+.sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sheet-head button{border:0;background:transparent;padding:0;color:var(--accent);font-weight:600;font-size:14px}
+.check{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.box{width:24px;height:24px;border-radius:8px;border:1.6px solid var(--line-2);flex:none;display:grid;place-items:center;background:#fff;margin-top:1px}
+.box.on{background:var(--accent);border-color:var(--accent)}
+.box svg{width:14px;height:14px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.box.on svg{opacity:1}
+.check .ct{flex:1;min-width:0}
+.check .ct b{font-size:14.5px;font-weight:600;display:block;line-height:1.45}
+.check .ct small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.check.done .ct b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-2)}
+
+/* progress */
+.bar{height:6px;background:#EDEFEA;border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:1px solid var(--line-2);background:#fff;padding:12px 16px;font-size:14.5px;font-weight:600;width:100%}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-row.one{grid-template-columns:1fr}
+
+/* whatsapp models */
+.wa-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:8px;width:100%;text-align:start}
+.wa-card b{display:block;font-size:14.5px;font-weight:600}
+.wa-card span{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview{background:#F3F5F1;border-radius:14px;padding:12px;font-size:14px;line-height:1.7;white-space:pre-wrap;margin:10px 0;color:var(--ink-2)}
+
+/* nav */
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(14px);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+}
+nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-size:10.5px;font-weight:600}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent)}
+
+/* sheet modal */
+.overlay{position:fixed;inset:0;background:rgba(18,23,20,.35);z-index:50;display:none}
+.overlay.on{display:block}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--bg);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;
+  padding:18px 16px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .22s ease;display:none;
+  box-shadow:0 -8px 40px rgba(0,0,0,.16);
+}
+.sheet.on{display:block;transform:none}
+.sheet .grab{width:38px;height:4px;background:var(--line-2);border-radius:99px;margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet .sheet-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:70;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.top{top:calc(72px + env(safe-area-inset-top));bottom:auto}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px}
+@media(min-width:640px){ .kpis{grid-template-columns:repeat(4,1fr)} }
+
+/* ---------- loyalty ---------- */
+.linkbtn{border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:0}
+.search{position:relative;margin-bottom:10px}
+.search .in{padding-inline-start:38px}
+.search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.9;stroke-linecap:round}
+.cust{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:8px}
+.cust.ready{border-color:#BFDCCE;background:#FBFDFB}
+.cust .av{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.cust.ready .av{background:var(--accent);color:#fff}
+.cust .ci{flex:1;min-width:0}
+.cust .ci b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust .ci > span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.cust .ci .bar{height:5px;margin:6px 0 0}
+.cust .plus{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:#fff;color:var(--accent);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.cust .plus:active{background:var(--accent-soft)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M5 9h14"/><path d="M6.5 9 5 20h14L17.5 9"/><path d="M9.5 13.5h5"/></svg>
+    </div>
+    <div>
+      <b>SHAMS BARON</b>
+      <span>نظام تشغيل وأرباح المطاعم</span>
+    </div>
+  </div>
+  <button class="icon-btn" id="settings-btn" aria-label="بياناتك">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="view on" id="view-day"></section>
+  <section class="view" id="view-calc"></section>
+  <section class="view" id="view-tpl"></section>
+  <section class="view" id="view-wa"></section>
+  <section class="view" id="view-loyalty"></section>
+</main>
+
+<nav>
+  <button data-tab="day" class="on">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h3M8 18h6"/></svg>
+    التشغيل
+  </button>
+  <button data-tab="calc">
+    <svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>
+    التكلفة
+  </button>
+  <button data-tab="tpl">
+    <svg viewBox="0 0 24 24"><path d="M5 4h11l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+    القوالب
+  </button>
+  <button data-tab="wa">
+    <svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>
+    واتساب
+  </button>
+  <button data-tab="loyalty">
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 14.5h4"/></svg>
+    الولاء
+  </button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* SHAMS BARON · المحتوى التشغيلي */
+
+/* ---------- خط اليوم (تشغيل المدير) ---------- */
+const DAY_POINTS = [
+  { t: "8:30 ص",  name: "حضور المدير / المشرف",        owner: "مدير الفرع",       axis: "بيانات" },
+  { t: "9:00 ص",  name: "البريفنج الصباحي",             owner: "مدير الفرع",       axis: "قرار" },
+  { t: "9:15 ص",  name: "استلام الوردية الصباحية",      owner: "مدير المناوبة",    axis: "تنفيذ" },
+  { t: "10:00 ص", name: "استلام البضاعة من الموردين",   owner: "أمين المخزن",      axis: "بيانات" },
+  { t: "11:00 ص", name: "مرور الجودة على الصالة والمطبخ", owner: "الشيف / المشرف", axis: "تشخيص" },
+  { t: "3:00 م",  name: "تقرير الخصومات",               owner: "مدير المناوبة",    axis: "بيانات" },
+  { t: "4:30 م",  name: "تسليم وتسلّم الوردية",         owner: "مدير المناوبة",    axis: "تنفيذ" },
+  { t: "5:30 م",  name: "تقرير الوردية الصباحية",       owner: "مدير المناوبة",    axis: "بيانات" },
+  { t: "8:00 م",  name: "مرور ذروة العشاء",             owner: "مدير الفرع",       axis: "تنفيذ" },
+  { t: "10:00 م", name: "تسجيل الهالك والكسر",          owner: "الشيف",            axis: "بيانات" },
+  { t: "11:30 م", name: "تقفيل الكاشير",                owner: "الكاشير",          axis: "بيانات" },
+  { t: "11:45 م", name: "حساب الإكراميات",              owner: "مدير المناوبة",    axis: "تنفيذ" },
+  { t: "12:00 ص", name: "تقرير اليوم ومقارنة المبيعات", owner: "مدير الفرع",       axis: "تشخيص" }
+];
+
+/* ---------- القوالب التشغيلية ---------- */
+const OPS_TEMPLATES = [
+  /* ===== يومي ===== */
+  { id:"briefing", name:"البريفنج الصباحي", cadence:"يومي", owner:"مدير الفرع", time:"9:00 ص", items:[
+    { t:"حضور الفريق وتسجيل الغياب", std:"كل وردية مسجّلة قبل 9:00" },
+    { t:"مراجعة مبيعات أمس مقابل المستهدف", std:"الرقم مكتوب أمام الفريق" },
+    { t:"عرض هدف اليوم بالأرقام", std:"هدف مبيعات + عدد ضيوف + صنف بطل اليوم" },
+    { t:"توزيع المهام وتأكيد كل مسؤول بمهمته", std:"كل مهمة لها اسم ووقت" },
+    { t:"مراجعة الأصناف الناقصة والمورد", std:"قائمة ناقص مكتوبة قبل الفتح" },
+    { t:"ملاحظات الضيوف من أمس وخطة المعالجة", std:"كل شكوى لها إجراء" }
+  ]},
+  { id:"opening", name:"فتح المطعم", cadence:"يومي", owner:"مشرف الصالة", time:"قبل الفتح بساعة", items:[
+    { t:"تشغيل الأنوار والتكييف والتهوية", std:"الصالة جاهزة قبل الفتح 15 دقيقة" },
+    { t:"نظافة الصالة والطاولات والأرضيات", std:"لا أثر ولا بقايا على أي ترابيزة" },
+    { t:"تجهيز الطاولات (أدوات، مناديل، توابل)", std:"كل ترابيزة كاملة العدد" },
+    { t:"تشغيل الأجهزة والتأكد من درجات الحرارة", std:"التلاجات في المدى المسجّل" },
+    { t:"فحص جودة التحضير المسبق", std:"تذوق عيّنة من كل صنف تحضير" },
+    { t:"تجربة الكاشير وفتح الوردية", std:"طباعة فاتورة تجريبية ناجحة" },
+    { t:"دورة المياه والمستلزمات", std:"نظيفة وبها صابون ومناديل" }
+  ]},
+  { id:"handover", name:"التسليم والتسلّم بين الورديات", cadence:"يومي", owner:"مدير المناوبة", time:"4:30 م / 11:30 م", items:[
+    { t:"مراجعة الأصناف الحرجة والمخزون", std:"قائمة النواقص مكتوبة" },
+    { t:"تسليم ملاحظات الضيوف وحالات الطاولات", std:"كل طاولة مشغولة معروفة للمستلم" },
+    { t:"عدّ النقدية والعهدة أمام المستلم", std:"الرقم مطابق وموقّع" },
+    { t:"المهام المفتوحة وميعادها", std:"كل مهمة لها وقت إغلاق" },
+    { t:"وقائع المعدات والأعطال", std:"كل عطل له بلاغ" },
+    { t:"توقيع المستلم على الاستلام", std:"التوقيع قبل انصراف المسلّم" }
+  ]},
+  { id:"shift-report", name:"تقرير الوردية", cadence:"يومي", owner:"مدير المناوبة", time:"نهاية الوردية", items:[
+    { t:"مبيعات الوردية (صالة / توصيل / تيك أواي)", std:"الأرقام من تقرير الكاشير لا من الذاكرة" },
+    { t:"عدد الضيوف ومتوسط الفاتورة", std:"محسوب لا مقدّر" },
+    { t:"الهالك والكسر", std:"مسجّل بالصنف والقيمة" },
+    { t:"الخصومات وأسبابها", std:"كل خصم له سبب واسم معتمد" },
+    { t:"الشكاوى وكيف تمت معالجتها", std:"الشكوى + الإجراء + اسم الضيف" },
+    { t:"ملاحظات الفريق والأداء", std:"ملاحظة واحدة قابلة للتنفيذ على الأقل" },
+    { t:"احتياجات الوردية القادمة", std:"مكتوبة قبل التسليم" }
+  ]},
+  { id:"pos-closing", name:"تقفيل الكاشير", cadence:"يومي", owner:"الكاشير", time:"11:30 م", items:[
+    { t:"عدّ النقدية ومطابقتها بتقرير النظام", std:"الفرق صفر أو مبرّر" },
+    { t:"مراجعة طرق الدفع (كاش / فيزا / تطبيقات)", std:"كل طريقة مطابقة على حدة" },
+    { t:"تسجيل الفروق وسببها", std:"الفرق مكتوب ولا يُترك للتخمين" },
+    { t:"إغلاق الوردية على النظام", std:"وردية مغلقة وتقرير مطبوع" },
+    { t:"توريد النقدية وتسليمها", std:"مع مستلم موقّع" }
+  ]},
+  { id:"wastage", name:"الهالك", cadence:"يومي", owner:"الشيف", time:"10:00 م", items:[
+    { t:"حصر كل صنف تالف أو منتهي بالكمية", std:"بالوحدة والوزن" },
+    { t:"تسجيل القيمة بالجنيه", std:"السعر من آخر فاتورة شراء" },
+    { t:"تحديد السبب (تحضير زائد / تخزين / شراء)", std:"سبب واحد واضح لكل صنف" },
+    { t:"إجراء تصحيحي فوري", std:"إجراء مكتوب لصنف الهالك الأكبر" }
+  ]},
+  { id:"receiving", name:"الاستلام من الموردين", cadence:"يومي", owner:"أمين المخزن", time:"10:00 ص", items:[
+    { t:"مطابقة الكميات بالطلب والفاتورة", std:"لا زيادة ولا نقص بدون تسجيل" },
+    { t:"فحص الجودة (طازج / مجمد / تواريخ)", std:"كل صنف مقبول أو مرفوض" },
+    { t:"قياس درجات حرارة الاستلام", std:"مسجّلة في نفس اللحظة" },
+    { t:"توثيق الناقص أو غير المطابق", std:"صورة + ملاحظة على الفاتورة" },
+    { t:"تحديث أسعار الشراء", std:"السعر الجديد مسجّل قبل الصرف" },
+    { t:"تخزين فوري حسب الأصول", std:"المبرد مع المبرد والمجمد مع المجمد" }
+  ]},
+  { id:"cleaning-daily", name:"النظافة اليومية (فتح وتقفيل)", cadence:"يومي", owner:"مشرف النظافة", time:"قبل الفتح / بعد الغلق", items:[
+    { t:"المطبخ: أسطح، شفاط، أرضيات", std:"لا دهون ظاهرة" },
+    { t:"التلاجات ورفوف التخزين", std:"مرتبة ومغطاة وبتواريخ" },
+    { t:"الصالة والحمامات", std:"تفقّد موقّع كل ساعتين" },
+    { t:"المدخل والواجهة", std:"خالٍ من الكراتين والمخلفات" },
+    { t:"حاويات القمامة والزيوت", std:"مقفولة وبعيدة عن التخزين" }
+  ]},
+  { id:"daily-log", name:"سجل اليوم", cadence:"يومي", owner:"مدير الفرع", time:"12:00 ص", items:[
+    { t:"وقائع اليوم (ضيوف، فريق، معدات)", std:"سطر لكل واقعة مؤثرة" },
+    { t:"قرارات اتُّخذت اليوم ومن نفّذها", std:"قرار + مسؤول + ميعاد" },
+    { t:"موضوعات مفتوحة تحتاج متابعة بكرة", std:"لا تُترك في الذاكرة" }
+  ]},
+  { id:"attendance", name:"الحضور والانصراف", cadence:"يومي", owner:"المشرف", time:"بداية كل وردية", items:[
+    { t:"تسجيل الحضور بالوقت الفعلي", std:"الوقت الحقيقي لا الميعاد الرسمي" },
+    { t:"تسجيل الغياب والتأخير", std:"سبب مكتوب لكل غياب" },
+    { t:"إعادة توزيع مهام الغائب", std:"مهامه لها بديل قبل بدء الوردية" }
+  ]},
+  { id:"discounts", name:"الخصومات", cadence:"يومي", owner:"مدير المناوبة", time:"3:00 م", items:[
+    { t:"حصر كل خصم باسم من اعتمده", std:"لا خصم بدون اعتماد" },
+    { t:"مطابقة الخصم على النظام", std:"الرقم مطابق للمطبوع" },
+    { t:"تحليل سبب الخصم", std:"خدمة / جودة / ولاء / خطأ كاشير" }
+  ]},
+  { id:"daily-sales", name:"المبيعات اليومية المقارنة", cadence:"يومي", owner:"مدير الفرع", time:"12:00 ص", items:[
+    { t:"مبيعات اليوم مقابل أمس ونفس اليوم من الأسبوع الماضي", std:"نسبة الفرق محسوبة" },
+    { t:"الأصناف الأكثر مبيعًا والأقل", std:"أعلى 5 وأقل 5" },
+    { t:"نسبة التوصيل من إجمالي المبيعات", std:"محسوبة" }
+  ]},
+
+  /* ===== أسبوعي ===== */
+  { id:"weekly-schedule", name:"جدول الورديات الأسبوعي", cadence:"أسبوعي", owner:"مدير الفرع", time:"الخميس", items:[
+    { t:"تغطية كل وردية بالعدد المطلوب", std:"لا وردية ناقصة" },
+    { t:"توزيع الراحات والأجازات", std:"راحة كل موظف مضمونة" },
+    { t:"مراعاة ذروة الخميس والجمعة", std:"زيادة عدد في الذروة" },
+    { t:"نشر الجدول قبل بداية الأسبوع", std:"معلّق ومُبلَّغ للفريق" }
+  ]},
+  { id:"weekly-inventory", name:"الجرد الأسبوعي", cadence:"أسبوعي", owner:"أمين المخزن", time:"الأحد", items:[
+    { t:"جرد المخزن والمبرد والمجمد", std:"بالعدد والوزن" },
+    { t:"مطابقة الجرد بالصرف والمشتريات", std:"فرق واضح ومبرّر" },
+    { t:"تحديد الأصناف الراكدة وقريبة الانتهاء", std:"خطة استخدام قبل التلف" }
+  ]},
+  { id:"weekly-order", name:"الطلب الأسبوعي", cadence:"أسبوعي", owner:"أمين المخزن", time:"قبل يوم الاستلام", items:[
+    { t:"حساب الكميات من الجرد ومعدل الاستهلاك", std:"لا طلب بالتقدير" },
+    { t:"مقارنة الأسعار مع آخر فاتورة", std:"أي زيادة مبرّرة" },
+    { t:"إرسال الطلب للمورد وتأكيد الموعد", std:"تأكيد مكتوب" }
+  ]},
+  { id:"deep-cleaning", name:"التنظيف العميق", cadence:"أسبوعي", owner:"مشرف النظافة", time:"يوم هادي", items:[
+    { t:"المطبخ من فوق لتحت (شفاط، حوائط، أرضيات)", std:"لا دهون في أي زاوية" },
+    { t:"التلاجات والدرج والسيلفات", std:"تفريغ وتنظيف وتنشيف" },
+    { t:"الصالة والكراسي والأقمشة", std:"تنظيف أو تغيير" },
+    { t:"الحمامات تعقيم كامل", std:"توقيع المشرف" }
+  ]},
+  { id:"weekly-report", name:"تقرير الأسبوع", cadence:"أسبوعي", owner:"مدير الفرع", time:"آخر يوم في الأسبوع", items:[
+    { t:"مبيعات الأسبوع مقابل المستهدف", std:"الفرق ونسبته" },
+    { t:"تكلفة الطعام والعمالة كنسبة من المبيعات", std:"محسوبة بالأرقام" },
+    { t:"الهالك والكسر إجمالًا", std:"قيمة ونسبة" },
+    { t:"أهم 3 مشاكل وأهم 3 قرارات", std:"مكتوبة لا موصوفة" }
+  ]},
+  { id:"petty-cash", name:"العهدة النثرية", cadence:"أسبوعي", owner:"مدير الفرع", time:"مرة أسبوعيًا", items:[
+    { t:"حصر المصروفات بالفواتير", std:"لا مصروف بدون فاتورة" },
+    { t:"مطابقة الرصيد المتبقي", std:"الرقم مطابق" },
+    { t:"إعادة تعبئة العهدة", std:"بموافقة موثّقة" }
+  ]},
+
+  /* ===== شهري ===== */
+  { id:"monthly-inventory", name:"الجرد الشهري", cadence:"شهري", owner:"أمين المخزن", time:"آخر الشهر", items:[
+    { t:"جرد كامل لكل المخازن", std:"قيمة إجمالية محسوبة" },
+    { t:"مطابقة الجرد مع دفاتر الصرف", std:"فرق مسجّل ومبرّر" },
+    { t:"تقييم قيمة المخزون", std:"بسعر آخر شراء" }
+  ]},
+  { id:"bar-inventory", name:"جرد البار", cadence:"شهري", owner:"مسؤول البار", time:"آخر الشهر", items:[
+    { t:"جرد الزجاجات بالعدد والمتبقي", std:"بالمل لكل زجاجة مفتوحة" },
+    { t:"حساب تكلفة المشروب لكل كوكتيل", std:"معيار محدّث" },
+    { t:"مطابقة الفاقد", std:"الفرق مبرّر" }
+  ]},
+  { id:"monthly-report", name:"تقرير الشهر (أرباح وخسائر مبسّط)", cadence:"شهري", owner:"مدير الفرع", time:"أول الشهر", items:[
+    { t:"المبيعات والتكلفة والمصروفات", std:"من النظام لا بالتقدير" },
+    { t:"تكلفة الطعام والعمالة والإيجار كنسبة", std:"مقارنة بالشهر السابق" },
+    { t:"صافي الربح ونسبته", std:"رقم واحد واضح" },
+    { t:"ثلاثة قرارات للشهر القادم", std:"لكل قرار مسؤول وميعاد" }
+  ]},
+  { id:"maintenance", name:"الصيانة الوقائية", cadence:"شهري", owner:"مسؤول الصيانة", time:"أول الشهر", items:[
+    { t:"فحص التلاجات والشفاطات", std:"درجات الحرارة مسجّلة" },
+    { t:"فحص معدات المطبخ (فرن، قلاية، ماكينة)", std:"لا عطل معلّق" },
+    { t:"تنظيف الفلاتر والمواسير", std:"قبل الانسداد" },
+    { t:"جدول الصيانة القادم", std:"مكتوب ومعلّق" }
+  ]},
+  { id:"health-certs", name:"الشهادات الصحية", cadence:"شهري", owner:"مسؤول الموارد", time:"أول الشهر", items:[
+    { t:"مراجعة سريان شهادة كل فرد", std:"لا شهادة منتهية في العمل" },
+    { t:"تجديد القريب من الانتهاء", std:"قبل 30 يومًا" },
+    { t:"حفظ صور الشهادات في الملف", std:"نسخة رقمية لكل موظف" }
+  ]},
+  { id:"leave-balance", name:"رصيد الإجازات", cadence:"شهري", owner:"مسؤول الموارد", time:"آخر الشهر", items:[
+    { t:"تحديث رصيد كل موظف", std:"بعد كل إجازة مصروفة" },
+    { t:"تنبيه الأرصدة المتراكمة", std:"خطة تصفية تدريجية" }
+  ]},
+  { id:"monthly-meeting", name:"اجتماع الشهر", cadence:"شهري", owner:"مدير الفرع", time:"أول الشهر", items:[
+    { t:"عرض أرقام الشهر للفريق", std:"مبيعات، تكلفة، هالك، شكاوى" },
+    { t:"تكريم الأداء الأفضل", std:"اسم واضح ومعيار" },
+    { t:"أهداف الشهر القادم", std:"رقم واحد يعرفه الجميع" }
+  ]},
+
+  /* ===== عند الحاجة ===== */
+  { id:"glitch", name:"بلاغ عطل", cadence:"عند الحاجة", owner:"من اكتشف العطل", time:"فورًا", items:[
+    { t:"وصف العطل والمكان", std:"جملة واحدة واضحة" },
+    { t:"إيقاف استخدام المعدة إن كانت خطرًا", std:"لافتة «معطلة»" },
+    { t:"إبلاغ المسؤول وتحديد من يتابع", std:"اسم ورقم" },
+    { t:"حل مؤقت لاستمرار الخدمة", std:"بديل جاهز" },
+    { t:"إغلاق البلاغ بعد الإصلاح", std:"بعد التجربة الفعلية" }
+  ]},
+  { id:"complaint", name:"شكوى ضيف", cadence:"عند الحاجة", owner:"مدير المناوبة", time:"فورًا", items:[
+    { t:"الاستماع بدون دفاع وتسجيل التفاصيل", std:"الصنف، الوقت، الطاولة" },
+    { t:"حل فوري مناسب", std:"استبدال / استرجاع / اعتذار" },
+    { t:"إبلاغ المطبخ أو الصالة بالسبب", std:"قبل انتهاء الوردية" },
+    { t:"متابعة الضيف بعد الزيارة", std:"رسالة واحدة" },
+    { t:"منع التكرار بإجراء مكتوب", std:"إجراء لا نيّة" }
+  ]},
+  { id:"disciplinary", name:"إنذار تدريجي", cadence:"عند الحاجة", owner:"مدير الفرع", time:"بعد التحقيق", items:[
+    { t:"توثيق الواقعة بالتاريخ والشهود", std:"بدون رأي شخصي" },
+    { t:"سماع الموظف وتسجيل رده", std:"موقّع" },
+    { t:"تحديد الإجراء (شفهي / أول / نهائي)", std:"مطابق للائحة" },
+    { t:"خطة تحسين ومتابعة", std:"ميعاد مراجعة" }
+  ]},
+  { id:"resignation", name:"استقالة / إنهاء خدمة", cadence:"عند الحاجة", owner:"مسؤول الموارد", time:"فور الإبلاغ", items:[
+    { t:"تسجيل تاريخ الإبلاغ ونوع الإنهاء", std:"موقّع من الطرفين" },
+    { t:"تسليم العهدة والأدوات", std:"قائمة موقّعة" },
+    { t:"تصفية المستحقات", std:"محسوبة وموثّقة" },
+    { t:"إلغاء الصلاحيات والملفات", std:"في نفس اليوم" }
+  ]},
+  { id:"lost-found", name:"المفقودات", cadence:"عند الحاجة", owner:"مشرف الصالة", time:"فور العثور", items:[
+    { t:"تسجيل الغرض وتاريخه ومكانه", std:"في سجل المفقودات" },
+    { t:"حفظ آمن ومغلق", std:"مسؤول محدد" },
+    { t:"محاولة الوصول لصاحبه", std:"بالاسم أو الرقم إن وُجد" },
+    { t:"التصرف بعد المدة المحددة", std:"موثّق" }
+  ]},
+  { id:"transport", name:"الانتقالات", cadence:"عند الحاجة", owner:"مدير المناوبة", time:"قبل الرحلة", items:[
+    { t:"تحديد الوجهة والغرض", std:"مكتوب" },
+    { t:"اعتماد وسيلة النقل والتكلفة", std:"قبل الصرف" },
+    { t:"تسجيل الفاتورة بعد الرحلة", std:"مطابقة للمعتمد" }
+  ]}
+];
+
+/* ---------- نماذج الواتساب ---------- */
+const WA_MODELS = [
+  { id:"briefing", name:"البريفنج الصباحي", desc:"رسالة هدف اليوم للفريق", fields:[
+    {k:"place", label:"اسم المطعم", def:""},
+    {k:"yesterday", label:"مبيعات أمس", def:""},
+    {k:"target", label:"هدف اليوم", def:""},
+    {k:"hero", label:"صنف اليوم", def:""},
+    {k:"note", label:"ملاحظة اليوم", def:"التركيز على سرعة الخدمة ونظافة الطاولات"}
+  ], body:
+`صباح الخير يا فريق {place}
+
+أمس قفلنا على {yesterday}.
+هدف النهاردة: {target}.
+صنف اليوم: {hero}. بنبيع ونعرّف.
+
+تركيز النهاردة: {note}
+
+أي حد عنده عائق يقول الآن، مش بعد ما اليوم يخلص.
+يلا نبدأ.` },
+
+  { id:"handover", name:"تسليم وتسلّم وردية", desc:"تسليم واضح بين المناوبات", fields:[
+    {k:"from", label:"المسلّم", def:""},
+    {k:"to", label:"المستلم", def:""},
+    {k:"sales", label:"مبيعات الوردية", def:""},
+    {k:"cash", label:"النقدية المسلّمة", def:""},
+    {k:"open", label:"مهام مفتوحة", def:""},
+    {k:"guest", label:"ملاحظات ضيوف", def:""}
+  ], body:
+`تسليم وردية: {from} ← {to}
+
+المبيعات: {sales}
+النقدية المسلّمة: {cash}
+
+مهام مفتوحة:
+{open}
+
+ملاحظات ضيوف:
+{guest}
+
+لو في حاجة مش واضحة قول قبل ما أسلّم.` },
+
+  { id:"wastage", name:"إبلاغ عن هالك", desc:"تسجيل الهالك بالسبب", fields:[
+    {k:"item", label:"الصنف", def:""},
+    {k:"qty", label:"الكمية", def:""},
+    {k:"value", label:"القيمة (ج.م)", def:""},
+    {k:"reason", label:"السبب", def:"تحضير زائد"},
+    {k:"action", label:"الإجراء", def:""}
+  ], body:
+`هالك النهاردة
+
+الصنف: {item}
+الكمية: {qty}
+القيمة: {value} ج.م
+السبب: {reason}
+الإجراء: {action}
+
+مسجّل في تقرير الوردية.` },
+
+  { id:"order", name:"طلب مورد", desc:"أوردر واضح بالمواعيد", fields:[
+    {k:"supplier", label:"اسم المورد", def:""},
+    {k:"items", label:"الأصناف والكميات", def:""},
+    {k:"date", label:"ميعاد التوريد", def:""},
+    {k:"place", label:"المطعم", def:""}
+  ], body:
+`أهلاً {supplier}،
+أوردر {place} لميعاد {date}:
+
+{items}
+
+برجاء تأكيد الاستلام والأسعار. أي صنف غير متاح قولّي عليه بديل قبل الميعاد.` },
+
+  { id:"short", name:"بضاعة ناقصة أو غير مطابقة", desc:"متابعة الاستلام", fields:[
+    {k:"supplier", label:"المورد", def:""},
+    {k:"invoice", label:"رقم الفاتورة", def:""},
+    {k:"issue", label:"المشكلة", def:""},
+    {k:"ask", label:"المطلوب", def:""}
+  ], body:
+`{supplier}، بخصوص فاتورة {invoice}:
+
+{issue}
+
+المطلوب: {ask}
+محتاج ردّك النهاردة عشان نقفل الموضوع.` },
+
+  { id:"complaint", name:"متابعة شكوى ضيف", desc:"اعتذار ومتابعة بعد الزيارة", fields:[
+    {k:"guest", label:"اسم الضيف", def:""},
+    {k:"place", label:"المطعم", def:""},
+    {k:"issue", label:"الشكوى", def:""},
+    {k:"fix", label:"الإجراء", def:""}
+  ], body:
+`أستاذ {guest}، مساء الخير من {place}.
+
+شكرًا إنك قلتلنا. اللي حصل ({issue}) مش المستوى اللي بنشتغل بيه، وأخدناه بجدية.
+الإجراء اللي اتاخد: {fix}
+
+يسعدنا نشوفك تاني، وقول لنا إنك جاي عشان نستقبلك بنفسنا.` },
+
+  { id:"absence", name:"غياب أو تأخير موظف", desc:"توثيق ومتابعة", fields:[
+    {k:"name", label:"اسم الموظف", def:""},
+    {k:"when", label:"التاريخ والوردية", def:""},
+    {k:"type", label:"النوع", def:"غياب"},
+    {k:"ask", label:"المطلوب", def:"سبب مكتوب قبل بداية وردية بكرة"}
+  ], body:
+`{name}،
+مسجّل عندنا {type} يوم {when}.
+
+المطلوب: {ask}
+
+الالتزام بالوقت مش رفاهية، الوردية بتتأثر بغياب فرد. لو في ظرف قولّي بدري.` },
+
+  { id:"daily", name:"تقرير اليوم للمالك", desc:"أرقام اليوم في رسالة واحدة", fields:[
+    {k:"place", label:"المطعم", def:""},
+    {k:"date", label:"التاريخ", def:""},
+    {k:"sales", label:"المبيعات", def:""},
+    {k:"target", label:"المستهدف", def:""},
+    {k:"guests", label:"عدد الضيوف", def:""},
+    {k:"waste", label:"الهالك", def:""},
+    {k:"issues", label:"أهم مشكلة", def:""},
+    {k:"tomorrow", label:"قرار بكرة", def:""}
+  ], body:
+`تقرير {place} · {date}
+
+المبيعات: {sales} (المستهدف {target})
+عدد الضيوف: {guests}
+الهالك: {waste}
+
+أهم مشكلة: {issues}
+قرار بكرة: {tomorrow}` },
+
+  { id:"late-task", name:"متابعة مهمة متأخرة", desc:"إغلاق المهام المفتوحة", fields:[
+    {k:"name", label:"المسؤول", def:""},
+    {k:"task", label:"المهمة", def:""},
+    {k:"due", label:"كان المفروض تنتهي", def:""},
+    {k:"why", label:"العائق", def:""}
+  ], body:
+`{name}، متابعة على مهمة: {task}
+كانت المفروض تخلص {due} ولسه مفتوحة.
+
+لو في عائق قولّه لي النهاردة، مش بكرة.
+محتاج تأكيد بميعاد الإغلاق.` },
+
+  { id:"maintenance", name:"بلاغ صيانة", desc:"عطل يحتاج تدخل", fields:[
+    {k:"equip", label:"المعدة", def:""},
+    {k:"issue", label:"العطل", def:""},
+    {k:"since", label:"من إمتى", def:""},
+    {k:"place", label:"المطعم", def:""},
+    {k:"when", label:"المطلوب", def:"زيارة اليوم"}
+  ], body:
+`صيانة: {place}
+
+المعدة: {equip}
+العطل: {issue}
+من: {since}
+
+المطلوب: {when}
+الخدمة متأثرة، فمحتاجين تأكيد ميعاد الزيارة.` }
+];
+
+</script>
+<script>
+'use strict';
+/* ============ helpers ============ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const AR = '٠١٢٣٤٥٦٧٨٩';
+
+function num(v){
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (v == null) return 0;
+  let s = String(v).trim();
+  if (!s) return 0;
+  s = s.replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  s = s.replace(/[,\s٬]/g, '').replace(/[^\d.\-]/g, '');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function fmt(n, d){
+  const x = num(n);
+  const dec = d == null ? 0 : d;
+  return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+const f1 = n => fmt(n, 1);
+const money = n => fmt(n) + ' ج.م';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function today(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function isoWeek(){
+  const d = new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  const w = Math.ceil(((t - y0) / 86400000 + 1) / 7);
+  return t.getUTCFullYear() + '-W' + String(w).padStart(2, '0');
+}
+function monthKey(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function periodKey(cad){
+  if (cad === 'أسبوعي') return isoWeek();
+  if (cad === 'شهري') return monthKey();
+  if (cad === 'عند الحاجة') return 'open';
+  return today();
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg;
+  t.classList.toggle('top', !!($('#sheet') && $('#sheet').classList.contains('on')));
+  t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1900);
+}
+
+/* ============ state ============ */
+const STORE = 'sb.v1';
+function defaults(){
+  return {
+    settings: { place: '', overhead: 25, commission: 25, tax: 0, target: 30, volume: 40 },
+    dishes: [], active: null,
+    day: {},   /* date -> { done: {idx:true}, note: '' } */
+    tpl: {},   /* id -> { period -> { checked: {i:true}, notes: {i:text} } } */
+    wa: {}     /* id -> { field: value } */
+  };
+}
+let DB = defaults();
+try { const raw = localStorage.getItem(STORE); if (raw) DB = Object.assign(defaults(), JSON.parse(raw)); } catch (e) {}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(DB)); } catch (e) {} }
+
+/* ============ navigation ============ */
+let TAB = 'day';
+function go(tab){
+  TAB = tab;
+  try { if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } catch (e) {}
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + tab));
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (tab === 'day') renderDay();
+  if (tab === 'calc') renderCalc();
+  if (tab === 'tpl') renderTpl();
+  if (tab === 'wa') renderWa();
+  if (tab === 'loyalty') renderLoyalty();
+}
+
+/* ============ sheet ============ */
+function openSheet(html){
+  const sh = $('#sheet');
+  sh.innerHTML = '<div class="grab"></div>' + html;
+  sh.classList.add('on'); $('#overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){
+  $('#sheet').classList.remove('on'); $('#overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ============ 1) التشغيل — خط اليوم ============ */
+function dayRec(date){
+  if (!DB.day[date]) DB.day[date] = { done: {}, note: '' };
+  return DB.day[date];
+}
+function renderDay(){
+  const date = today(), rec = dayRec(date);
+  const doneCount = DAY_POINTS.filter((p, i) => rec.done[i]).length;
+  const pct = Math.round(doneCount / DAY_POINTS.length * 100);
+  const d = new Date();
+  const dateLabel = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const rows = DAY_POINTS.map((p, i) => {
+    const on = !!rec.done[i];
+    return `<div class="check ${on ? 'done' : ''}" data-point="${i}">
+      <div class="box ${on ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+      <div class="ct">
+        <b>${esc(p.name)}</b>
+        <small><span class="num">${esc(p.t)}</span> · ${esc(p.owner)}</small>
+      </div>
+    </div>`;
+  }).join('');
+
+  $('#view-day').innerHTML = `
+    <div class="method">
+      <i class="${pct >= 80 ? 'cur' : ''}">البيانات</i><em>←</em>
+      <i class="${pct >= 60 && pct < 80 ? 'cur' : ''}">التشخيص</i><em>←</em>
+      <i class="${pct >= 30 && pct < 60 ? 'cur' : ''}">القرار</i><em>←</em>
+      <i class="${pct > 0 && pct < 30 ? 'cur' : ''}">التنفيذ</i>
+    </div>
+    <div class="card">
+      <div class="h">
+        <div><h2>خط اليوم</h2><div class="sub">${esc(dateLabel)}</div></div>
+        <div class="num" style="font-size:22px;font-weight:700;color:var(--accent)">${doneCount}/${DAY_POINTS.length}</div>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="sub muted" style="margin-top:6px;font-size:12.5px">
+        ${pct === 100 ? 'اليوم مقفول بالكامل. سجّل ملاحظة وأرسل الملخص للمالك.' : 'كل بند تتأشره يعني اتنفّذ بمعياره، مش مجرد إنه اتقال.'}
+      </div>
+    </div>
+    <div class="card tight">
+      ${rows}
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>ملاحظة اليوم (تظهر في الملخص)</label>
+        <textarea class="in" id="day-note" rows="2" placeholder="أهم حاجة حصلت النهاردة...">${esc(rec.note || '')}</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="day-reset">تصفير اليوم</button>
+        <button class="btn wa" id="day-wa">
+          <svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>
+          ملخص واتساب
+        </button>
+      </div>
+    </div>`;
+}
+
+function daySummaryText(){
+  const date = today(), rec = dayRec(date);
+  const done = DAY_POINTS.filter((p, i) => rec.done[i]);
+  const left = DAY_POINTS.filter((p, i) => !rec.done[i]);
+  const d = new Date();
+  const label = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  let t = `ملخص التشغيل · ${label}\n\nتم (${done.length}/${DAY_POINTS.length}):\n`;
+  t += done.length ? done.map(p => `✔ ${p.name} · ${p.owner}`).join('\n') : 'مفيش بنود مقفولة لسه';
+  if (left.length) {
+    t += `\n\nمفتوح (${left.length}):\n` + left.map(p => `• ${p.name} · ${p.owner} · ${p.t}`).join('\n');
+  }
+  if (rec.note) t += `\n\nملاحظة: ${rec.note}`;
+  return t;
+}
+
+/* ============ 2) التكلفة ============ */
+function newDish(name){
+  return { id: uid(), name: name || '', price: 0, portions: 1, mode: 'dinein', pack: DB.settings.pack || 2,
+           items: [{ n: '', q: '', u: 'جم', p: '', w: '' }] };
+}
+function activeDish(){
+  if (!DB.dishes.length) return null;
+  let d = DB.dishes.find(x => x.id === DB.active);
+  if (!d) { d = DB.dishes[0]; DB.active = d.id; }
+  return d;
+}
+function dishTotals(d){
+  const s = DB.settings;
+  let recipe = 0;
+  (d.items || []).forEach(it => {
+    const q = num(it.q), p = num(it.p), w = Math.min(90, Math.max(0, num(it.w))) / 100;
+    if (!q || !p) return;
+    const base = it.u === 'قطعة' ? q * p : (q / 1000) * p;
+    recipe += base / (1 - w);
+  });
+  const portions = Math.max(1, num(d.portions) || 1);
+  const food = recipe / portions;
+  const price = num(d.price);
+  const isDel = d.mode === 'delivery';
+  const comm = isDel ? price * num(s.commission) / 100 : 0;
+  const pack = isDel ? num(d.pack) : 0;
+  const tax = price * num(s.tax) / 100;
+  const overhead = price * num(s.overhead) / 100;
+  const net = price - comm - tax;
+  const direct = food + pack;
+  const profit = net - direct - overhead;
+  const foodPct = price ? food / price * 100 : 0;
+  const marginPct = price ? profit / price * 100 : 0;
+  const targetPct = Math.max(1, num(s.target) || 30) / 100;
+  const suggested = food ? Math.ceil((food / targetPct) / 5) * 5 : 0;
+  const denom = 1 - num(s.overhead) / 100 - (isDel ? num(s.commission) / 100 : 0) - num(s.tax) / 100;
+  const breakEven = denom > 0.05 ? direct / denom : 0;
+  const volume = Math.max(0, num(s.volume));
+  return { recipe, food, price, comm, pack, tax, overhead, net, direct, profit, foodPct, marginPct,
+           suggested, breakEven, volume, monthly: profit * volume * 30, isDel };
+}
+
+function diagnosis(t){
+  const out = [];
+  if (!t.price) {
+    out.push({ tone: 'warn', text: 'اكتب سعر البيع، وبعدها نحسب نسبة تكلفة الطعام والهامش وقرار السعر.' });
+    return out;
+  }
+  if (t.food <= 0) {
+    out.push({ tone: 'warn', text: 'لسه مفيش مكونات. اكتب الكميات وأسعار الشراء عشان نحسب التكلفة الحقيقية.' });
+  } else if (t.profit < 0) {
+    out.push({ tone: 'bad', text: `الطبق خاسر: كل حصة تخسّر ${money(Math.abs(t.profit))}. أقل سعر يغطّي التكلفة ${money(t.breakEven)}، والسعر المقترح لـ ${fmt(num(DB.settings.target))}% تكلفة طعام هو ${money(t.suggested)}.` });
+  } else if (t.foodPct > 35) {
+    out.push({ tone: 'bad', text: `تكلفة الطعام <span class="num">${f1(t.foodPct)}%</span>، فوق المعيار (30 إلى 35%). إما تقلل الكمية/الهالك، أو ترفع السعر لـ ${money(t.suggested)}.` });
+  } else if (t.foodPct > 32) {
+    out.push({ tone: 'warn', text: `تكلفة الطعام <span class="num">${f1(t.foodPct)}%</span> على الحد. السعر المقترح لـ ${fmt(num(DB.settings.target))}% هو ${money(t.suggested)}.` });
+  } else {
+    out.push({ tone: 'ok', text: `تكلفة الطعام <span class="num">${f1(t.foodPct)}%</span> داخل المعيار. الهامش <span class="num">${f1(t.marginPct)}%</span>، راجعه كل شهر مع تغيّر أسعار السوق.` });
+  }
+  if (t.isDel && t.profit >= 0 && t.marginPct < 10) {
+    out.push({ tone: 'warn', text: `التوصيل بياكل ${fmt(t.comm)} ج.م عمولة و${money(t.pack)} تغليف. هامش التوصيل <span class="num">${f1(t.marginPct)}%</span> بس، يا ترفع سعر التوصيل يا تعمل عرض كمية.` });
+  }
+  if (t.volume > 0 && t.profit > 0) {
+    out.push({ tone: 'ok', text: `على <span class="num">${fmt(t.volume)}</span> حصة في اليوم، الربح المتوقع ${money(t.monthly)} في الشهر من الطبق ده.` });
+  }
+  return out;
+}
+
+function renderCalc(){
+  const d = activeDish();
+  const chips = DB.dishes.map(x =>
+    `<button data-dish="${x.id}" class="${x.id === (d && d.id) ? 'on' : ''}">${esc(x.name || 'طبق بدون اسم')}</button>`
+  ).join('') + `<button data-dish="new">+ طبق جديد</button>`;
+
+  if (!d) {
+    $('#view-calc').innerHTML = `
+      <div class="method"><i class="cur">البيانات</i><em>←</em><i>التشخيص</i><em>←</em><i>القرار</i><em>←</em><i>التنفيذ</i></div>
+      <div class="card">
+        <div class="h"><h2>حاسبة التكلفة</h2></div>
+        <p class="lead">أول طبق: اكتب المكونات بكمياتها وأسعار شرائها، ونطلع لك تكلفة الحصة، ونسبة تكلفة الطعام، والسعر اللي يخلّي الطبق مربح، صالة وتوصيل.</p>
+        <button class="btn primary" id="new-dish">ابدأ بطبق</button>
+        <div class="btn-row one" style="margin-top:8px">
+          <button class="btn" id="demo-dish">حمّل مثال جاهز</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const t = dishTotals(d);
+  const rows = d.items.map((it, i) => `
+    <div class="ing">
+      <div class="ing-top">
+        <input data-f="n" data-i="${i}" value="${esc(it.n)}" placeholder="اسم المكوّن">
+        <button class="del" data-del="${i}" aria-label="حذف">×</button>
+      </div>
+      <div class="ing-bottom">
+        <input data-f="q" data-i="${i}" value="${esc(it.q)}" placeholder="الكمية" inputmode="decimal">
+        <select data-f="u" data-i="${i}">
+          <option value="جم"${it.u !== 'قطعة' ? ' selected' : ''}>جم</option>
+          <option value="قطعة"${it.u === 'قطعة' ? ' selected' : ''}>قطعة</option>
+        </select>
+        <input data-f="p" data-i="${i}" value="${esc(it.p)}" placeholder="السعر" inputmode="decimal">
+        <input data-f="w" data-i="${i}" value="${esc(it.w)}" placeholder="هالك%" inputmode="decimal">
+      </div>
+    </div>`).join('');
+
+  const diagHtml = diagnosis(t).map(x => {
+    const icon = x.tone === 'ok'
+      ? '<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>'
+      : x.tone === 'bad'
+        ? '<svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+    return `<div class="diag ${x.tone}">${icon}<div>${x.text}</div></div>`;
+  }).join('');
+
+  $('#view-calc').innerHTML = `
+    <div class="method"><i class="cur">البيانات</i><em>←</em><i>التشخيص</i><em>←</em><i>القرار</i><em>←</em><i>التنفيذ</i></div>
+    <div class="chips">${chips}</div>
+
+    <div class="card">
+      <div class="field">
+        <label>اسم الطبق</label>
+        <input class="in" id="d-name" value="${esc(d.name)}" placeholder="مثال: برجر لحم">
+      </div>
+      <div class="field">
+        <label>نوع البيع</label>
+        <div class="seg" id="d-mode">
+          <button data-mode="dinein" class="${d.mode !== 'delivery' ? 'on' : ''}">صالة / تيك أواي</button>
+          <button data-mode="delivery" class="${d.mode === 'delivery' ? 'on' : ''}">توصيل (تطبيق)</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>سعر البيع للحصة</label>
+          <input class="in num" id="d-price" value="${esc(d.price)}" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="field">
+          <label>عدد الحصص في الوصفة</label>
+          <input class="in num" id="d-portions" value="${esc(d.portions)}" inputmode="decimal" placeholder="1">
+        </div>
+      </div>
+      ${d.mode === 'delivery' ? `<div class="field">
+        <label>تكلفة التغليف للحصة (ج.م)</label>
+        <input class="in num" id="d-pack" value="${esc(d.pack)}" inputmode="decimal" placeholder="2">
+      </div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="h"><h2>المكونات</h2><div class="sub">السعر للكيلو أو للقطعة</div></div>
+      ${rows}
+      <button class="add" id="add-ing">+ مكوّن</button>
+      <div class="hr"></div>
+      <div class="h" style="margin-bottom:6px"><h2 style="font-size:15px">إعدادات الحساب</h2><div class="sub">تُطبَّق على كل الأطباق</div></div>
+      <div class="grid3">
+        <div class="field" style="margin:0">
+          <label>مصاريف تشغيل %</label>
+          <input class="in sm num" id="s-overhead" value="${esc(DB.settings.overhead)}" inputmode="decimal">
+        </div>
+        <div class="field" style="margin:0">
+          <label>عمولة توصيل %</label>
+          <input class="in sm num" id="s-commission" value="${esc(DB.settings.commission)}" inputmode="decimal">
+        </div>
+        <div class="field" style="margin:0">
+          <label>هدف تكلفة الطعام %</label>
+          <input class="in sm num" id="s-target" value="${esc(DB.settings.target)}" inputmode="decimal">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h"><h2>تكلفة الحصة</h2><div class="sub">${d.mode === 'delivery' ? 'توصيل' : 'صالة'}</div></div>
+      <div class="big"><div class="v num">${fmt(t.direct)}</div><div class="u">ج.م تكلفة مباشرة (مكونات${t.isDel ? ' + تغليف' : ''})</div></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">تكلفة الطعام %</div><div class="v"><span class="num">${f1(t.foodPct)}%</span></div></div>
+        <div class="kpi"><div class="k">صافي الربح للحصة</div><div class="v" style="color:${t.profit < 0 ? 'var(--bad)' : 'var(--accent)'}"><span class="num">${fmt(t.profit)}</span><small>ج.م</small></div></div>
+        <div class="kpi"><div class="k">هامش الربح</div><div class="v"><span class="num">${f1(t.marginPct)}%</span></div></div>
+        <div class="kpi"><div class="k">السعر المقترح</div><div class="v"><span class="num">${fmt(t.suggested)}</span><small>ج.م</small></div></div>
+      </div>
+      ${diagHtml}
+    </div>
+
+    <div class="card">
+      <div class="h"><h2>القرار</h2><div class="sub">حوّل الرقم لتنفيذ</div></div>
+      <div class="field">
+        <label>متوسط بيع الطبق في اليوم (حصة)</label>
+        <input class="in num" id="s-volume" value="${esc(DB.settings.volume)}" inputmode="decimal">
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr">
+        <div class="kpi"><div class="k">ربح شهري متوقع</div><div class="v"><span class="num">${fmt(t.monthly)}</span><small>ج.م</small></div></div>
+        <div class="kpi"><div class="k">أقل سعر يغطّي التكلفة</div><div class="v"><span class="num">${fmt(t.breakEven)}</span><small>ج.م</small></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="dish-share">مشاركة الطبق</button>
+        <button class="btn" id="dish-del">حذف الطبق</button>
+      </div>
+    </div>`;
+}
+
+function dishShareText(){
+  const d = activeDish(); if (!d) return '';
+  const t = dishTotals(d);
+  return `تكلفة طبق: ${d.name || 'بدون اسم'}
+النوع: ${d.mode === 'delivery' ? 'توصيل' : 'صالة'}
+سعر البيع: ${money(t.price)}
+التكلفة المباشرة: ${money(t.direct)}
+تكلفة الطعام: ${f1(t.foodPct)}%
+صافي الربح للحصة: ${money(t.profit)} (${f1(t.marginPct)}%)
+السعر المقترح لـ ${fmt(num(DB.settings.target))}%: ${money(t.suggested)}
+ربح شهري متوقع: ${money(t.monthly)}
+
+SHAMS BARON`;
+}
+
+/* ============ 3) القوالب التشغيلية ============ */
+let TPL_FILTER = 'الكل';
+function tplState(id, cad){
+  const key = periodKey(cad);
+  DB.tpl[id] = DB.tpl[id] || {};
+  DB.tpl[id][key] = DB.tpl[id][key] || { checked: {}, notes: {} };
+  return DB.tpl[id][key];
+}
+function tplProgress(tp){
+  const st = tplState(tp.id, tp.cadence);
+  const n = Object.keys(st.checked).length;
+  return { n, total: tp.items.length, pct: Math.round(n / tp.items.length * 100) };
+}
+function renderTpl(){
+  const cats = ['الكل', 'يومي', 'أسبوعي', 'شهري', 'عند الحاجة'];
+  const chips = cats.map(c => `<button data-cat="${c}" class="${c === TPL_FILTER ? 'on' : ''}">${c}</button>`).join('');
+  const list = OPS_TEMPLATES.filter(t => TPL_FILTER === 'الكل' || t.cadence === TPL_FILTER);
+  const rows = list.map(tp => {
+    const p = tplProgress(tp);
+    return `<button class="tpl" data-tpl="${tp.id}">
+      <div class="ring ${p.n === p.total ? 'done' : ''}">${p.n === p.total ? '✓' : `<span class="num">${p.n}/${p.total}</span>`}</div>
+      <div class="tt"><b>${esc(tp.name)}</b><span>${esc(tp.cadence)} · ${esc(tp.owner)} · <span class="num">${esc(tp.time)}</span></span></div>
+      <div class="arr">›</div>
+    </button>`;
+  }).join('');
+
+  $('#view-tpl').innerHTML = `
+    <div class="method"><i>البيانات</i><em>←</em><i>التشخيص</i><em>←</em><i class="cur">القرار</i><em>←</em><i>التنفيذ</i></div>
+    <div class="card tight" style="padding:14px 16px">
+      <div class="h" style="margin:0"><h2>القوالب التشغيلية</h2><div class="sub">${list.length} قالب</div></div>
+      <div class="sub muted" style="font-size:12.5px;margin-top:4px">نفس ورق التشغيل اللي بتستخدمه، بشكل تتأشره في دقيقة، وكل بند له معيار نجاح.</div>
+    </div>
+    <div class="chips">${chips}</div>
+    ${rows || '<div class="empty">مفيش قوالب في التصنيف ده</div>'}`;
+}
+
+function openTemplate(id){
+  const tp = OPS_TEMPLATES.find(x => x.id === id); if (!tp) return;
+  const st = tplState(tp.id, tp.cadence);
+  const items = tp.items.map((it, i) => {
+    const on = !!st.checked[i];
+    return `<div class="check ${on ? 'done' : ''}" data-tplitem="${i}">
+      <div class="box ${on ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+      <div class="ct"><b>${esc(it.t)}</b><small>المعيار: ${esc(it.std)}</small></div>
+    </div>`;
+  }).join('');
+  const p = tplProgress(tp);
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div>
+      <div class="num" style="font-size:13px;color:var(--muted)">${p.n}/${p.total}</div></div>
+    <h3>${esc(tp.name)}</h3>
+    <div class="sheet-sub">${esc(tp.cadence)} · ${esc(tp.owner)} · <span class="num">${esc(tp.time)}</span></div>
+    <div class="bar"><i style="width:${p.pct}%"></i></div>
+    <div class="card tight" style="margin-top:12px">${items}</div>
+    <div class="btn-row">
+      <button class="btn" id="tpl-reset">تصفير</button>
+      <button class="btn wa" id="tpl-share">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>
+        مشاركة
+      </button>
+    </div>`);
+  $('#sheet').dataset.tpl = id;
+}
+
+function tplShareText(id){
+  const tp = OPS_TEMPLATES.find(x => x.id === id); if (!tp) return '';
+  const st = tplState(tp.id, tp.cadence);
+  const done = tp.items.filter((_, i) => st.checked[i]);
+  const left = tp.items.filter((_, i) => !st.checked[i]);
+  let t = `${tp.name} · ${new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })}\n\n`;
+  t += `تم (${done.length}/${tp.items.length}):\n` + (done.length ? done.map(x => '✔ ' + x.t).join('\n') : 'لا شيء');
+  if (left.length) t += `\n\nناقص (${left.length}):\n` + left.map(x => '• ' + x.t).join('\n');
+  t += '\n\nSHAMS BARON';
+  return t;
+}
+
+/* ============ 4) نماذج الواتساب ============ */
+function todayAr(){
+  return new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function waValues(id){
+  const m = WA_MODELS.find(x => x.id === id);
+  const stored = DB.wa[id] || {};
+  const out = {};
+  m.fields.forEach(f => {
+    let v = stored[f.k];
+    if (v == null || v === '') {
+      if (f.k === 'place' && DB.settings.place) v = DB.settings.place;
+      else if (f.k === 'date') v = todayAr();
+      else v = f.def || '';
+    }
+    out[f.k] = v;
+  });
+  return out;
+}
+function waText(id){
+  const m = WA_MODELS.find(x => x.id === id);
+  const v = waValues(id);
+  return m.body.replace(/\{(\w+)\}/g, (_, k) => (v[k] || '...'));
+}
+function renderWa(){
+  const rows = WA_MODELS.map(m =>
+    `<button class="wa-card" data-wa="${m.id}"><b>${esc(m.name)}</b><span>${esc(m.desc)}</span></button>`
+  ).join('');
+  $('#view-wa').innerHTML = `
+    <div class="method"><i>البيانات</i><em>←</em><i>التشخيص</i><em>←</em><i>القرار</i><em>←</em><i class="cur">التنفيذ</i></div>
+    <div class="card tight" style="padding:14px 16px">
+      <div class="h" style="margin:0"><h2>نماذج الواتساب</h2><div class="sub">${WA_MODELS.length} نموذج</div></div>
+      <div class="sub muted" style="font-size:12.5px;margin-top:4px">املأ الخانات، وابعت الرسالة على واتساب بضغطة، بنفس نبرة الشغل.</div>
+    </div>
+    ${rows}`;
+}
+function openWa(id){
+  const m = WA_MODELS.find(x => x.id === id); if (!m) return;
+  const v = waValues(id);
+  const fields = m.fields.map(f => `
+    <div class="field">
+      <label>${esc(f.label)}</label>
+      <input class="in" data-waf="${f.k}" value="${esc(v[f.k])}" placeholder="${esc(f.label)}">
+    </div>`).join('');
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>${esc(m.name)}</h3>
+    <div class="sheet-sub">${esc(m.desc)}</div>
+    ${fields}
+    <div class="preview" id="wa-preview">${esc(waText(id))}</div>
+    <div class="btn-row">
+      <button class="btn" id="wa-copy">نسخ</button>
+      <button class="btn wa" id="wa-send">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>
+        إرسال واتساب
+      </button>
+    </div>`);
+  $('#sheet').dataset.wa = id;
+}
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); toast('تم النسخ'); return; }
+  catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('تم النسخ'); } catch (e) { toast('انسخ النص من المعاينة'); }
+  document.body.removeChild(ta);
+}
+function openWhatsApp(txt){ window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
+
+
+/* ============ 5) كارت الولاء ============ */
+let LOY_Q = '';
+function loyalty(){
+  if (!DB.loyalty) DB.loyalty = { target: 8, reward: 'وجبة مجانية', customers: [] };
+  if (!Array.isArray(DB.loyalty.customers)) DB.loyalty.customers = [];
+  return DB.loyalty;
+}
+function ziyara(n){
+  n = Math.round(num(n));
+  if (n === 1) return 'زيارة واحدة';
+  if (n === 2) return 'زيارتين';
+  if (n >= 3 && n <= 10) return n + ' زيارات';
+  return n + ' زيارة';
+}
+function loyTarget(){ return Math.max(1, Math.round(num(loyalty().target)) || 8); }
+function loyStats(){
+  const L = loyalty(), t = loyTarget(), d = today();
+  return {
+    total: L.customers.length,
+    ready: L.customers.filter(c => num(c.visits) >= t).length,
+    todayVisits: L.customers.filter(c => c.last === d).length,
+    target: t
+  };
+}
+function loyFiltered(){
+  const q = normText(LOY_Q);
+  let list = loyalty().customers.slice();
+  if (q) list = list.filter(c => normText(c.name).includes(q) || normText(c.phone).includes(q));
+  list.sort((a, b) => String(b.last || '').localeCompare(String(a.last || '')));
+  return list;
+}
+function normText(s){
+  return String(s == null ? '' : s)
+    .replace(/[٠-٩]/g, d => AR.indexOf(d))
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function loyRow(c){
+  const t = loyTarget();
+  const v = num(c.visits);
+  const pct = Math.min(100, Math.round(v / t * 100));
+  const ready = v >= t;
+  const initial = (String(c.name || '؟').trim().charAt(0)) || '؟';
+  return `<div class="cust ${ready ? 'ready' : ''}" id="row-${c.id}" data-cust="${c.id}">
+    <div class="av">${esc(initial)}</div>
+    <div class="ci">
+      <b>${esc(c.name || 'بدون اسم')}${ready ? ' <span class="badge">مكافأة</span>' : ''}</b>
+      <span>${c.phone ? '<span class="num">' + esc(c.phone) + '</span> · ' : ''}<span class="num">${v}</span> من <span class="num">${t}</span></span>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>
+    <button class="plus" data-visit="${c.id}" aria-label="تسجيل زيارة">+</button>
+  </div>`;
+}
+function renderLoyalty(){
+  const L = loyalty(), s = loyStats();
+  const rows = loyFiltered().map(loyRow).join('');
+  $('#view-loyalty').innerHTML = `
+    <div class="method"><i>عميل</i><em>←</em><i>زيارة</i><em>←</em><i>مكافأة</i><em>←</em><i class="cur">ولاء</i></div>
+    <div class="card">
+      <div class="h"><h2>كارت الولاء</h2><button class="linkbtn" id="loy-settings">تعديل</button></div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="k">عملاء</div><div class="v num">${s.total}</div></div>
+        <div class="kpi"><div class="k">مكافآت جاهزة</div><div class="v num" style="color:${s.ready ? 'var(--accent)' : 'inherit'}">${s.ready}</div></div>
+        <div class="kpi"><div class="k">زيارات النهاردة</div><div class="v num">${s.todayVisits}</div></div>
+      </div>
+      <div class="sub muted" style="font-size:12.5px;margin-top:10px">المكافأة: <b style="color:var(--ink)">${esc(L.reward || 'مكافأة')}</b> بعد <span class="num">${s.target}</span> زيارة</div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="in" id="loy-q" placeholder="ابحث بالاسم أو الموبايل" value="${esc(LOY_Q)}">
+    </div>
+    <div id="loy-list">${rows || `<div class="empty">لسه مفيش عملاء.<br>أضف أول عميل وابدأ تسجّل زياراته.</div>`}</div>
+    <button class="btn primary" id="loy-add" style="margin-top:6px">+ عميل جديد</button>`;
+}
+function loyRefresh(){
+  const host = $('#loy-list');
+  if (host) {
+    const q = normText(LOY_Q);
+    host.innerHTML = loyFiltered().map(loyRow).join('') || `<div class="empty">${q ? 'مفيش نتايج للبحث.' : 'لسه مفيش عملاء.<br>أضف أول عميل وابدأ تسجّل زياراته.'}</div>`;
+  }
+  const s = loyStats();
+  const kv = $$('#view-loyalty .kpi .v');
+  if (kv.length >= 3) {
+    kv[0].textContent = s.total;
+    kv[1].textContent = s.ready;
+    kv[1].style.color = s.ready ? 'var(--accent)' : 'inherit';
+    kv[2].textContent = s.todayVisits;
+  }
+}
+function addVisit(id){
+  const c = loyalty().customers.find(x => x.id === id); if (!c) return;
+  c.visits = num(c.visits) + 1;
+  c.total = num(c.total) + 1;
+  c.last = today();
+  save();
+  const t = loyTarget();
+  toast(num(c.visits) >= t ? 'الزيارة اتسجلت · المكافأة جاهزة' : 'الزيارة اتسجلت (' + c.visits + ' من ' + t + ')');
+  if (TAB === 'loyalty') {
+    if ($('#sheet').classList.contains('on') && $('#sheet').dataset.cust === id) openCustomer(id);
+    else {
+      const row = document.getElementById('row-' + id);
+      if (row) { row.outerHTML = loyRow(c); }
+      loyRefresh();
+    }
+  }
+}
+function openCustomer(id){
+  const L = loyalty(), c = L.customers.find(x => x.id === id); if (!c) return;
+  const t = loyTarget(), v = num(c.visits), ready = v >= t;
+  const pct = Math.min(100, Math.round(v / t * 100));
+  const lastTxt = c.last ? new Date(c.last + 'T00:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) : '';
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>${esc(c.name || 'بدون اسم')}</h3>
+    <div class="sheet-sub">${c.phone ? '<span class="num">' + esc(c.phone) + '</span>' : 'بدون رقم'}${lastTxt ? ' · آخر زيارة ' + lastTxt : ''}</div>
+    <div class="card tight">
+      <div class="big"><div class="v num">${v}</div><div class="u">زيارة من <span class="num">${t}</span> · إجمالي <span class="num">${num(c.total)}</span>${num(c.redeemed) ? ' · مكافآت مصروفة <span class="num">' + num(c.redeemed) + '</span>' : ''}</div></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="sub" style="margin-top:8px;color:${ready ? 'var(--accent)' : 'var(--muted)'}">
+        ${ready ? 'المكافأة جاهزة: ' + esc(L.reward || 'مكافأة') : 'فاضل ' + ziyara(t - v) + ' على ' + esc(L.reward || 'مكافأة')}
+      </div>
+    </div>
+    <div class="btn-row one"><button class="btn primary" id="c-visit">+ سجّل زيارة</button></div>
+    ${ready ? '<div class="btn-row one" style="margin-top:8px"><button class="btn" id="c-redeem">صرف المكافأة</button></div>' : ''}
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn wa" id="c-wa">ملخص واتساب</button>
+      <button class="btn" id="c-edit">تعديل البيانات</button>
+    </div>
+    <div class="btn-row one" style="margin-top:8px"><button class="btn" id="c-del" style="color:var(--bad)">حذف العميل</button></div>`);
+  $('#sheet').dataset.cust = id;
+}
+function openCustomerForm(id){
+  const c = id ? loyalty().customers.find(x => x.id === id) : null;
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>${c ? 'تعديل بيانات العميل' : 'عميل جديد'}</h3>
+    <div class="sheet-sub">الاسم والموبايل بس. كل حاجة محفوظة على الموبايل.</div>
+    <div class="field"><label>الاسم</label><input class="in" id="f-name" value="${esc(c ? c.name : '')}" placeholder="اسم العميل"></div>
+    <div class="field"><label>الموبايل</label><input class="in num" id="f-phone" inputmode="tel" value="${esc(c ? c.phone : '')}" placeholder="01xxxxxxxxx"></div>
+    <div class="btn-row one"><button class="btn primary" id="f-save" data-edit="${c ? c.id : ''}">حفظ</button></div>`);
+  setTimeout(() => { const el = $('#f-name'); if (el) el.focus(); }, 120);
+}
+function openLoyaltySettings(){
+  const L = loyalty();
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>إعدادات الولاء</h3>
+    <div class="sheet-sub">عدد الزيارات والمكافأة اللي تتفتح بعدها.</div>
+    <div class="field"><label>المكافأة</label><input class="in" id="l-reward" value="${esc(L.reward || '')}" placeholder="مثال: وجبة مجانية"></div>
+    <div class="field"><label>عدد الزيارات المطلوب</label><input class="in num" id="l-target" inputmode="numeric" value="${esc(L.target || 8)}"></div>
+    <div class="btn-row one"><button class="btn primary" id="l-save">حفظ</button></div>`);
+}
+function custWaText(id){
+  const L = loyalty(), c = L.customers.find(x => x.id === id); if (!c) return '';
+  const t = loyTarget(), v = num(c.visits), ready = v >= t, place = DB.settings.place || '';
+  let txt = 'أهلاً ' + (c.name || '') + (place ? '، من ' + place : '') + '.\n\n';
+  if (ready) txt += 'مبروك! مكافأتك جاهزة: ' + (L.reward || 'مكافأة') + '.\nقولها للكاشير في زيارتك الجاية.\n';
+  else txt += 'عندك ' + v + ' من ' + t + ' زيارات، وفاضل ' + ziyara(t - v) + ' على ' + (L.reward || 'مكافأة') + '.\n';
+  txt += '\nنورتنا، ومستنيينك تاني.';
+  return txt;
+}
+
+/* ============ settings ============ */
+function openSettings(){
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>بياناتك</h3>
+    <div class="sheet-sub">كل حاجة محفوظة على الموبايل نفسه. مفيش تسجيل ولا سيرفر.</div>
+    <div class="field">
+      <label>اسم المطعم (يظهر في الرسائل والتقارير)</label>
+      <input class="in" id="s-place" value="${esc(DB.settings.place)}" placeholder="مثال: مطعم النخيل">
+    </div>
+    <div class="btn-row one" style="margin-top:0">
+      <button class="btn" id="data-export">تصدير نسخة احتياطية</button>
+    </div>
+    <div class="btn-row one" style="margin-top:8px">
+      <button class="btn" id="data-import">استرجاع من نسخة</button>
+    </div>
+    <div class="btn-row one" style="margin-top:8px">
+      <button class="btn" id="data-reset" style="color:var(--bad)">مسح كل البيانات</button>
+    </div>
+    <div class="hr"></div>
+    <div class="sub muted" style="font-size:12.5px;line-height:1.7">
+      SHAMS BARON · نظام تشغيل وأرباح المطاعم.<br>
+      المنهجية: البيانات ← التشخيص ← القرار ← التنفيذ.
+    </div>
+    <input type="file" id="import-file" accept="application/json" style="display:none">`);
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shams-baron-' + today() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast('اتحفظت النسخة');
+}
+
+/* ============ events ============ */
+document.addEventListener('click', e => {
+  const nav = e.target.closest('nav button');
+  if (nav) { go(nav.dataset.tab); return; }
+
+  if (e.target.closest('#settings-btn')) { openSettings(); return; }
+  if (e.target.closest('#overlay') || e.target.closest('#sheet-back')) { closeSheet(); if (TAB === 'tpl') renderTpl(); if (TAB === 'wa') renderWa(); return; }
+
+  /* --- day --- */
+  const pt = e.target.closest('[data-point]');
+  if (pt) {
+    const i = pt.dataset.point, rec = dayRec(today());
+    if (rec.done[i]) delete rec.done[i]; else rec.done[i] = true;
+    save(); renderDay(); return;
+  }
+  if (e.target.closest('#day-reset')) {
+    if (confirm('تصفير بنود اليوم؟')) { DB.day[today()] = { done: {}, note: '' }; save(); renderDay(); }
+    return;
+  }
+  if (e.target.closest('#day-wa')) { openWhatsApp(daySummaryText()); return; }
+
+  /* --- calc --- */
+  if (e.target.closest('#new-dish') || e.target.closest('[data-dish="new"]')) {
+    const d = newDish(''); DB.dishes.push(d); DB.active = d.id; save(); renderCalc(); return;
+  }
+  const chip = e.target.closest('[data-dish]');
+  if (chip && chip.dataset.dish !== 'new') { DB.active = chip.dataset.dish; save(); renderCalc(); return; }
+  if (e.target.closest('#demo-dish')) {
+    const d = newDish('برجر لحم');
+    d.price = 300; d.portions = 1; d.mode = 'delivery'; d.pack = 3;
+    d.items = [
+      { n: 'لحم مفروم', q: 160, u: 'جم', p: 380, w: 8 },
+      { n: 'عيش برجر', q: 1, u: 'قطعة', p: 7, w: 0 },
+      { n: 'جبنة شيدر', q: 25, u: 'جم', p: 380, w: 2 },
+      { n: 'صوص خاص', q: 30, u: 'جم', p: 90, w: 5 },
+      { n: 'بطاطس مقلية', q: 150, u: 'جم', p: 45, w: 20 }
+    ];
+    DB.dishes.push(d); DB.active = d.id; save(); renderCalc(); return;
+  }
+  const modeBtn = e.target.closest('[data-mode]');
+  if (modeBtn) {
+    const d = activeDish(); if (!d) return;
+    d.mode = modeBtn.dataset.mode; save(); renderCalc(); return;
+  }
+  if (e.target.closest('#add-ing')) {
+    const d = activeDish(); if (!d) return;
+    d.items.push({ n: '', q: '', u: 'جم', p: '', w: '' }); save(); renderCalc();
+    const ins = $$('.ing input[data-f="n"]'); if (ins.length) ins[ins.length - 1].focus();
+    return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const d = activeDish(); if (!d) return;
+    d.items.splice(Number(del.dataset.del), 1);
+    if (!d.items.length) d.items.push({ n: '', q: '', u: 'جم', p: '', w: '' });
+    save(); renderCalc(); return;
+  }
+  if (e.target.closest('#dish-del')) {
+    const d = activeDish(); if (!d) return;
+    if (confirm('حذف الطبق «' + (d.name || 'بدون اسم') + '»؟')) {
+      DB.dishes = DB.dishes.filter(x => x.id !== d.id);
+      DB.active = DB.dishes[0] ? DB.dishes[0].id : null;
+      save(); renderCalc();
+    }
+    return;
+  }
+  if (e.target.closest('#dish-share')) { openWhatsApp(dishShareText()); return; }
+
+  /* --- templates --- */
+  const cat = e.target.closest('[data-cat]');
+  if (cat) { TPL_FILTER = cat.dataset.cat; renderTpl(); return; }
+  const tpl = e.target.closest('[data-tpl]');
+  if (tpl) { openTemplate(tpl.dataset.tpl); return; }
+  const ti = e.target.closest('[data-tplitem]');
+  if (ti) {
+    const id = $('#sheet').dataset.tpl;
+    const tp = OPS_TEMPLATES.find(x => x.id === id);
+    const st = tplState(id, tp.cadence);
+    const i = ti.dataset.tplitem;
+    if (st.checked[i]) delete st.checked[i]; else st.checked[i] = true;
+    save(); openTemplate(id); return;
+  }
+  if (e.target.closest('#tpl-reset')) {
+    const id = $('#sheet').dataset.tpl;
+    const tp = OPS_TEMPLATES.find(x => x.id === id);
+    const key = periodKey(tp.cadence);
+    DB.tpl[id][key] = { checked: {}, notes: {} }; save(); openTemplate(id); return;
+  }
+  if (e.target.closest('#tpl-share')) { openWhatsApp(tplShareText($('#sheet').dataset.tpl)); return; }
+
+  /* --- whatsapp --- */
+  const wa = e.target.closest('[data-wa]');
+  if (wa) { openWa(wa.dataset.wa); return; }
+  if (e.target.closest('#wa-copy')) { copyText(waText($('#sheet').dataset.wa)); return; }
+  if (e.target.closest('#wa-send')) { openWhatsApp(waText($('#sheet').dataset.wa)); return; }
+
+  /* --- loyalty --- */
+  const visitBtn = e.target.closest('[data-visit]');
+  if (visitBtn) { addVisit(visitBtn.dataset.visit); return; }
+  const custEl = e.target.closest('[data-cust]');
+  if (custEl) { openCustomer(custEl.dataset.cust); return; }
+  if (e.target.closest('#loy-add')) { openCustomerForm(''); return; }
+  if (e.target.closest('#loy-settings')) { openLoyaltySettings(); return; }
+  if (e.target.closest('#c-visit')) { addVisit($('#sheet').dataset.cust); return; }
+  if (e.target.closest('#c-wa')) { openWhatsApp(custWaText($('#sheet').dataset.cust)); return; }
+  if (e.target.closest('#c-edit')) { openCustomerForm($('#sheet').dataset.cust); return; }
+  if (e.target.closest('#c-redeem')) {
+    const L = loyalty(), c = L.customers.find(x => x.id === $('#sheet').dataset.cust);
+    if (c) {
+      const t = loyTarget();
+      if (num(c.visits) >= t) {
+        c.visits = num(c.visits) - t; c.redeemed = num(c.redeemed) + 1; save();
+        toast('المكافأة اتصرفت'); openCustomer(c.id);
+      } else { toast('المكافأة لسه مش جاهزة'); }
+    }
+    return;
+  }
+  if (e.target.closest('#c-del')) {
+    const id = $('#sheet').dataset.cust;
+    const c = loyalty().customers.find(x => x.id === id);
+    if (c && confirm('حذف العميل «' + (c.name || '') + '» وكل زياراته؟')) {
+      DB.loyalty.customers = loyalty().customers.filter(x => x.id !== id);
+      save(); closeSheet(); renderLoyalty();
+    }
+    return;
+  }
+  if (e.target.closest('#f-save')) {
+    const btn = e.target.closest('#f-save');
+    const name = ($('#f-name').value || '').trim();
+    const phone = ($('#f-phone').value || '').trim();
+    if (!name) { toast('اكتب اسم العميل'); return; }
+    const L = loyalty();
+    const dup = L.customers.find(c => normText(c.phone) === normText(phone) && phone && c.id !== btn.dataset.edit);
+    if (dup) { toast('الرقم ده مسجل باسم ' + dup.name); return; }
+    if (btn.dataset.edit) {
+      const c = L.customers.find(x => x.id === btn.dataset.edit);
+      if (c) { c.name = name; c.phone = phone; }
+    } else {
+      L.customers.push({ id: uid(), name: name, phone: phone, visits: 0, total: 0, redeemed: 0, last: '' });
+    }
+    save(); closeSheet(); renderLoyalty(); toast('اتحفظ');
+    return;
+  }
+  if (e.target.closest('#l-save')) {
+    const L = loyalty();
+    L.reward = ($('#l-reward').value || '').trim() || 'مكافأة';
+    L.target = Math.max(1, Math.round(num($('#l-target').value)) || 8);
+    save(); closeSheet(); renderLoyalty(); toast('اتحفظ');
+    return;
+  }
+
+  /* --- data --- */
+  if (e.target.closest('#data-export')) { exportData(); return; }
+  if (e.target.closest('#data-import')) { $('#import-file').click(); return; }
+  if (e.target.closest('#data-reset')) {
+    if (confirm('مسح كل الأطباق والقوالب والنماذج؟')) {
+      DB = defaults(); save(); closeSheet(); go('day');
+    }
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+
+  /* day note */
+  if (el.id === 'day-note') { dayRec(today()).note = el.value; save(); return; }
+
+  /* calc fields */
+  const d = activeDish();
+  if (d) {
+    if (el.id === 'd-name') { d.name = el.value; save(); const chips = $$('[data-dish]'); return; }
+    if (el.id === 'd-price') { d.price = el.value; save(); refreshCalcResults(); return; }
+    if (el.id === 'd-portions') { d.portions = el.value; save(); refreshCalcResults(); return; }
+    if (el.id === 'd-pack') { d.pack = el.value; save(); refreshCalcResults(); return; }
+    if (el.dataset.f) {
+      const i = Number(el.dataset.i), f = el.dataset.f;
+      d.items[i][f] = el.value; save(); refreshCalcResults(); return;
+    }
+  }
+  if (el.id === 'loy-q') { LOY_Q = el.value; loyRefresh(); return; }
+  if (el.id === 's-place') { DB.settings.place = el.value; save(); return; }
+  if (el.id === 's-overhead') { DB.settings.overhead = el.value; save(); refreshCalcResults(); return; }
+  if (el.id === 's-commission') { DB.settings.commission = el.value; save(); refreshCalcResults(); return; }
+  if (el.id === 's-target') { DB.settings.target = el.value; save(); refreshCalcResults(); return; }
+  if (el.id === 's-volume') { DB.settings.volume = el.value; save(); refreshCalcResults(); return; }
+
+  /* whatsapp fields */
+  if (el.dataset.waf) {
+    const id = $('#sheet').dataset.wa;
+    DB.wa[id] = DB.wa[id] || {};
+    DB.wa[id][el.dataset.waf] = el.value;
+    if (el.dataset.waf === 'place') DB.settings.place = el.value;
+    save();
+    const pv = $('#wa-preview'); if (pv) pv.textContent = waText(id);
+    return;
+  }
+});
+
+/* live update of the results block only (keeps focus in the input) */
+function refreshCalcResults(){
+  const d = activeDish(); if (!d) return;
+  const t = dishTotals(d);
+  const host = $('#view-calc'); if (!host) return;
+  const cards = $$('#view-calc .card');
+  const resCard = cards[cards.length - 2];  /* cost card */
+  const decCard = cards[cards.length - 1];  /* decision card */
+  if (resCard && resCard.querySelector('.big')) {
+    resCard.querySelector('.big .v').textContent = fmt(t.direct);
+    const kv = $$('.kpi .v', resCard);
+    if (kv.length >= 4) {
+      kv[0].innerHTML = '<span class="num">' + f1(t.foodPct) + '%</span>';
+      kv[1].innerHTML = '<span class="num">' + fmt(t.profit) + '</span><small>ج.م</small>';
+      kv[1].style.color = t.profit < 0 ? 'var(--bad)' : 'var(--accent)';
+      kv[2].innerHTML = '<span class="num">' + f1(t.marginPct) + '%</span>';
+      kv[3].innerHTML = '<span class="num">' + fmt(t.suggested) + '</span><small>ج.م</small>';
+    }
+    $$('.diag', resCard).forEach(x => x.remove());
+    const icons = {
+      ok: '<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+      bad: '<svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>',
+      warn: '<svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
+    };
+    diagnosis(t).forEach(x => resCard.insertAdjacentHTML('beforeend', `<div class="diag ${x.tone}">${icons[x.tone]}<div>${x.text}</div></div>`));
+  }
+  if (decCard) {
+    const kv = $$('.kpi .v', decCard);
+    if (kv.length >= 2) {
+      kv[0].innerHTML = '<span class="num">' + fmt(t.monthly) + '</span><small>ج.م</small>';
+      kv[1].innerHTML = '<span class="num">' + fmt(t.breakEven) + '</span><small>ج.م</small>';
+    }
+  }
+}
+
+/* ============ boot ============ */
+document.addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.f && e.target.tagName === 'SELECT') {
+    const d0 = activeDish();
+    if (d0) { d0.items[Number(e.target.dataset.i)][e.target.dataset.f] = e.target.value; save(); refreshCalcResults(); }
+    return;
+  }
+  if (e.target.id === 'import-file' && e.target.files && e.target.files[0]) {
+    const f = e.target.files[0];
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const data = JSON.parse(r.result);
+        DB = Object.assign(defaults(), data); save(); closeSheet(); go('day'); toast('اتسترجع البيانات');
+      } catch (err) { toast('الملف مش صالح'); }
+    };
+    r.readAsText(f);
+  }
+});
+
+go((location.hash || '').replace('#', '') || 'day');
+window.addEventListener('hashchange', () => {
+  const t = (location.hash || '').replace('#', '');
+  if (t && t !== TAB) go(t);
+});
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+}
+</script>
+</body>
+</html>
