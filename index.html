@@ -2163,6 +2163,12 @@ window.addEventListener('hashchange', () => {
 </script>
 <script>
 if ('serviceWorker' in navigator) {
+  var sbReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (sbReloaded) return;
+    sbReloaded = true;
+    location.reload();
+  });
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
 </script>
