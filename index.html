@@ -182,11 +182,11 @@ nav{
   position:fixed;bottom:0;left:0;right:0;z-index:40;
   background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(14px);
   border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(5,1fr);
-  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding:8px 2px calc(8px + env(safe-area-inset-bottom));
 }
-nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-size:10.5px;font-weight:600}
-nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:-.2px}
+nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--accent)}
 
 /* sheet modal */
@@ -251,6 +251,21 @@ nav button.on{color:var(--accent)}
 .ing-row input,.ing-row select{width:100%;min-width:0}
 .badge2{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--bad-soft);color:var(--bad);vertical-align:middle;margin-inline-start:4px}
 
+/* ---------- opening ---------- */
+.op-row{padding:11px 0;border-bottom:1px solid var(--line)}
+.op-row:last-child{border-bottom:0}
+.op-row > b{display:block;font-size:14.5px;font-weight:600;margin-bottom:8px;line-height:1.4}
+.op-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.op-seg button{border:1px solid var(--line-2);background:#fff;border-radius:11px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.op-seg button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.op-seg button.bad-on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.op-more{display:grid;gap:6px;margin-top:8px}
+.op-more .in{width:100%}
+.op-issue{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.op-issue:last-child{border-bottom:0}
+.btn[disabled]{opacity:.45}
+.in[readonly]{background:#F4F5F1;color:var(--ink-2)}
+
 </style>
 </head>
 <body>
@@ -272,6 +287,7 @@ nav button.on{color:var(--accent)}
 
 <main>
   <section class="view on" id="view-day"></section>
+  <section class="view" id="view-opening"></section>
   <section class="view" id="view-calc"></section>
   <section class="view" id="view-tpl"></section>
   <section class="view" id="view-wa"></section>
@@ -279,6 +295,10 @@ nav button.on{color:var(--accent)}
 </main>
 
 <nav>
+  <button data-tab="opening">
+    <svg viewBox="0 0 24 24"><path d="M4 10.5V20h16v-9.5"/><path d="M3 10.5 4.6 4h14.8L21 10.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+    الافتتاح
+  </button>
   <button data-tab="day" class="on">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h3M8 18h6"/></svg>
     التشغيل
@@ -742,7 +762,7 @@ function normText(s){
 }
 
 function todayAr(){
-  return new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
 }
 const STORE = 'sb.v1';
 function defaults(){
@@ -756,6 +776,7 @@ function defaults(){
     dishes: [], active: null, calcView: 'list',
     day: {}, tpl: {},
     wa: {}, waLog: [],
+    opening: { date: '', manager: '', startedAt: '', items: {}, finishedAt: null, history: [] },
     loyalty: { target: 8, reward: 'وجبة مجانية', customers: [] }
   };
 }
@@ -784,6 +805,8 @@ function mergeDB(base, saved){
       if (it.packQty === undefined) it.packQty = 1;
     });
   });
+  out.opening = Object.assign({ date: '', manager: '', startedAt: '', items: {}, finishedAt: null, history: [] }, (saved && saved.opening) || {});
+  if (!Array.isArray(out.opening.history)) out.opening.history = [];
   if (!Array.isArray(out.loyalty.customers)) out.loyalty.customers = [];
   if (!out.calcView) out.calcView = 'list';
   return out;
@@ -798,7 +821,7 @@ function save(){ try { localStorage.setItem(STORE, JSON.stringify(DB)); } catch 
 
 /* ============ navigation ============ */
 let TAB = 'day';
-let SHEET_CUST = '', SHEET_WA = '', SHEET_TPL = '';
+let SHEET_CUST = '', SHEET_WA = '', SHEET_TPL = '', SHEET_OP_HIST = '';
 function go(tab){
   TAB = tab;
   try { if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } catch (e) {}
@@ -810,6 +833,7 @@ function go(tab){
   if (tab === 'tpl') renderTpl();
   if (tab === 'wa') renderWa();
   if (tab === 'loyalty') renderLoyalty();
+  if (tab === 'opening') renderOpening();
 }
 
 /* ============ sheet ============ */
@@ -1614,6 +1638,299 @@ function sendCustWa(id, kind){
   openWhatsApp(txt, c.phone);
   if (TAB === 'wa') renderWa();
 }
+/* ============ 6) الافتتاح ============ */
+const OPEN_AREAS = [
+  { id: 'hall', name: 'الصالة', items: [
+    { id: 'hall_clean', name: 'النظافة' },
+    { id: 'hall_tables', name: 'ترتيب الترابيزات' },
+    { id: 'hall_light', name: 'الإضاءة والتكييف' }
+  ]},
+  { id: 'kitchen', name: 'المطبخ', items: [
+    { id: 'kitchen_clean', name: 'النظافة' },
+    { id: 'kitchen_fridge', name: 'حرارة التلاجات' },
+    { id: 'kitchen_prep', name: 'تجهيزات الأصناف' }
+  ]},
+  { id: 'cash', name: 'الكاشير', items: [
+    { id: 'cash_float', name: 'العهدة' },
+    { id: 'cash_pos', name: 'جهاز الدفع' },
+    { id: 'cash_printer', name: 'الطابعة' }
+  ]},
+  { id: 'team', name: 'الفريق', items: [
+    { id: 'team_attend', name: 'الحضور' },
+    { id: 'team_uniform', name: 'الزي' },
+    { id: 'team_meeting', name: 'اجتماع ما قبل الخدمة' }
+  ]}
+];
+const OPEN_ITEMS = OPEN_AREAS.reduce(function (a, ar) { return a.concat(ar.items); }, []);
+const OPEN_AREA_OF = {};
+OPEN_AREAS.forEach(function (ar) { ar.items.forEach(function (it) { OPEN_AREA_OF[it.id] = ar.name; }); });
+
+function nowHM(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function hmLabel(hm){
+  const p = String(hm || '').split(':');
+  return p.length >= 2 ? p[0] + ':' + p[1] : String(hm || '');
+}
+function openSnapshot(o){
+  return {
+    date: o.date || '', manager: o.manager || '', startedAt: o.startedAt || '',
+    finishedAt: o.finishedAt || '', items: JSON.parse(JSON.stringify(o.items || {}))
+  };
+}
+function openPushHist(o){
+  const snap = openSnapshot(o);
+  o.history = (o.history || []).filter(function (h) {
+    return !(h.date === snap.date && h.startedAt === snap.startedAt && h.finishedAt === snap.finishedAt);
+  });
+  o.history.unshift(snap);
+  o.history = o.history.slice(0, 30);
+}
+function opening(){
+  if (!DB.opening || typeof DB.opening !== 'object') DB.opening = {};
+  let o = DB.opening;
+  if (!o.items || typeof o.items !== 'object') o.items = {};
+  if (!Array.isArray(o.history)) o.history = [];
+  if (o.date !== today()) {
+    const touched = OPEN_ITEMS.some(function (it) { return (o.items[it.id] || {}).s; });
+    if (touched) openPushHist(o);
+    DB.opening = o = {
+      date: today(), manager: o.manager || '', startedAt: nowHM(),
+      items: {}, finishedAt: null, history: o.history
+    };
+    save();
+  }
+  if (!o.startedAt) { o.startedAt = nowHM(); save(); }
+  return o;
+}
+function openRec(o, id){
+  o.items[id] = o.items[id] || { s: '', note: '', owner: '' };
+  return o.items[id];
+}
+function openEvalCount(o){
+  return OPEN_ITEMS.filter(function (it) { return (o.items[it.id] || {}).s; }).length;
+}
+function openIssues(o){
+  return OPEN_ITEMS.filter(function (it) { return (o.items[it.id] || {}).s === 'bad'; });
+}
+function openMissing(o){
+  return OPEN_ITEMS.filter(function (it) {
+    const r = o.items[it.id] || {};
+    return r.s === 'bad' && (!String(r.note || '').trim() || !String(r.owner || '').trim());
+  });
+}
+function openLeft(o){
+  return OPEN_ITEMS.filter(function (it) { return !(o.items[it.id] || {}).s; });
+}
+function canFinishOpen(o){
+  o = o || opening();
+  return openLeft(o).length === 0 && openMissing(o).length === 0;
+}
+function openHintText(o){
+  const left = openLeft(o), miss = openMissing(o);
+  if (left.length && miss.length) return 'لسه ' + left.length + ' بند مااتقيمش، و' + miss.length + ' مشكلة محتاجة ملاحظة واسم مسؤول.';
+  if (left.length) return 'لسه ' + left.length + ' بند مااتقيمش. قيّم كل البنود الأول.';
+  if (miss.length) return miss.length + ' مشكلة محتاجة ملاحظة واسم مسؤول قبل الإنهاء.';
+  return 'كل البنود اتقيّمت. تقدر تقفل الافتتاح.';
+}
+function openRowHtml(o, it){
+  const r = o.items[it.id] || {};
+  const s = r.s || '';
+  let more = '';
+  if (s === 'bad') {
+    more = `<div class="op-more">
+        <input class="in sm" data-op-note="${it.id}" value="${esc(r.note || '')}" placeholder="الملاحظة (إجباري)">
+        <input class="in sm" data-op-owner="${it.id}" value="${esc(r.owner || '')}" placeholder="اسم المسؤول (إجباري)">
+      </div>`;
+  }
+  return `<div class="op-row" data-op-row="${it.id}">
+      <b>${esc(it.name)}</b>
+      <div class="op-seg">
+        <button type="button" data-op-ok="${it.id}" class="${s === 'ok' ? 'on' : ''}">تمام</button>
+        <button type="button" data-op-bad="${it.id}" class="${s === 'bad' ? 'bad-on' : ''}">فيه مشكلة</button>
+      </div>
+      ${more}
+    </div>`;
+}
+function openIssueListHtml(o){
+  const issues = openIssues(o);
+  if (!issues.length) return `<div class="empty" style="padding:14px 6px">مفيش مشاكل مسجلة.</div>`;
+  return issues.map(function (it) {
+    const r = o.items[it.id] || {};
+    return `<div class="op-issue">
+        <div style="flex:1;min-width:0">
+          <b style="font-size:13.5px">${esc(OPEN_AREA_OF[it.id])} · ${esc(it.name)}</b>
+          <div class="sub muted" style="font-size:12.5px;line-height:1.6">${esc(r.note || '')}</div>
+        </div>
+        <span class="badge2">${esc(r.owner || '')}</span>
+      </div>`;
+  }).join('');
+}
+function openingSummaryText(rec){
+  const o = rec || opening();
+  const issues = openIssues(o);
+  const okN = OPEN_ITEMS.filter(function (it) { return (o.items[it.id] || {}).s === 'ok'; }).length;
+  const d = new Date(String(o.date || today()) + 'T00:00:00');
+  const label = isNaN(d.getTime()) ? String(o.date || '') : d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  let t = 'افتتاح SHAMS BARON · ' + label + '\n';
+  if (o.manager) t += 'المدير: ' + o.manager + '\n';
+  t += 'بداية ' + hmLabel(o.startedAt) + (o.finishedAt ? '، إنهاء ' + hmLabel(o.finishedAt) : '، لسه مفتوح') + '\n\n';
+  t += 'تمام ' + okN + '/' + OPEN_ITEMS.length + '\n';
+  if (issues.length) {
+    t += '\nمشاكل (' + issues.length + '):\n';
+    issues.forEach(function (it) {
+      const r = o.items[it.id] || {};
+      t += '• ' + OPEN_AREA_OF[it.id] + ' · ' + it.name + '\n  ' + (r.note || '') + '، المسؤول: ' + (r.owner || '') + '\n';
+    });
+  } else {
+    t += '\nمفيش مشاكل.\n';
+  }
+  return t;
+}
+function renderOpening(){
+  const o = opening();
+  const doneN = openEvalCount(o);
+  const pct = Math.round(doneN / OPEN_ITEMS.length * 100);
+  const d = new Date();
+  const dateLabel = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const finished = !!o.finishedAt;
+  const issues = openIssues(o);
+  const okN = doneN - issues.length;
+
+  let html = `<div class="card">
+      <div class="h">
+        <div><h2>الافتتاح</h2><div class="sub">${esc(dateLabel)}</div></div>
+        <div class="num" style="font-size:22px;font-weight:700;color:var(--accent)">${doneN}/${OPEN_ITEMS.length}</div>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="field" style="margin-top:14px">
+        <label>اسم المدير</label>
+        <input class="in" id="op-manager" value="${esc(o.manager || '')}" placeholder="اسم المدير المسؤول عن الافتتاح" ${finished ? 'readonly' : ''}>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>وقت بداية الافتتاح</label>
+        <input class="in" id="op-start" type="time" value="${esc(o.startedAt || '')}" ${finished ? 'readonly' : ''}>
+      </div>
+    </div>`;
+
+  if (finished) {
+    html += `<div class="card">
+        <div class="h">
+          <div><h2>الافتتاح مقفول</h2><div class="sub num">بداية ${esc(hmLabel(o.startedAt))} · إنهاء ${esc(hmLabel(o.finishedAt))}</div></div>
+          <span class="badge">اتقفل</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">بنود سليمة</div><div class="v num">${okN}</div></div>
+          <div class="kpi"><div class="k">مشاكل</div><div class="v num" style="${issues.length ? 'color:var(--bad)' : ''}">${issues.length}</div></div>
+        </div>
+        <div class="hr"></div>
+        <div class="eyebrow">المشاكل</div>
+        ${openIssueListHtml(o)}
+        <div class="btn-row">
+          <button class="btn wa" id="op-wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>ملخص واتساب</button>
+          <button class="btn" id="op-new">افتتاح جديد</button>
+        </div>
+      </div>`;
+  } else {
+    OPEN_AREAS.forEach(function (ar) {
+      const n = ar.items.filter(function (it) { return (o.items[it.id] || {}).s; }).length;
+      html += `<div class="card tight">
+          <div class="h" style="margin-bottom:2px">
+            <div><h2 style="font-size:15.5px">${esc(ar.name)}</h2></div>
+            <div class="sub num">${n}/${ar.items.length}</div>
+          </div>
+          ${ar.items.map(function (it) { return openRowHtml(o, it); }).join('')}
+        </div>`;
+    });
+    const hint = openHintText(o);
+    const ok = canFinishOpen(o);
+    html += `<div class="card">
+        <div class="sub muted" id="op-hint" style="font-size:12.5px;line-height:1.6;margin-bottom:10px">${esc(hint)}</div>
+        <div class="btn-row one"><button class="btn primary" id="op-finish" ${ok ? '' : 'disabled'}>إنهاء الافتتاح</button></div>
+      </div>`;
+  }
+
+  html += `<div class="btn-row" style="margin:-2px 0 12px">
+      <button class="btn" id="op-backup">نسخة احتياطية</button>
+      <button class="btn" id="op-restore">استرجاع</button>
+    </div>
+    <input type="file" id="op-file" accept="application/json" style="display:none">`;
+
+  if (o.history && o.history.length) {
+    html += `<div class="card tight">
+        <div class="eyebrow">افتتاحات سابقة</div>
+        ${o.history.slice(0, 5).map(function (h, i) {
+          const hi = openIssues(h).length;
+          const hd = new Date(String(h.date) + 'T00:00:00');
+          const hl = isNaN(hd.getTime()) ? h.date : hd.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+          return `<button class="logrow" data-op-hist="${i}" style="width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line)">
+              <div class="lt"><b>${esc(hl)}${h.manager ? ' · ' + esc(h.manager) : ''}</b>
+              <span class="num">${esc(hmLabel(h.startedAt))}${h.finishedAt ? ' · ' + esc(hmLabel(h.finishedAt)) : ' · مكتملش'}</span></div>
+              <span class="${hi ? 'badge2' : 'badge'}">${hi ? hi + ' مشكلة' : 'تمام'}</span>
+            </button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  $('#view-opening').innerHTML = html;
+}
+function openHistSheet(i){
+  const o = opening();
+  const h = (o.history || [])[i];
+  if (!h) return;
+  const hd = new Date(String(h.date) + 'T00:00:00');
+  const label = isNaN(hd.getTime()) ? h.date : hd.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  openSheet(`
+    <div class="sheet-head"><button id="sheet-back">→ رجوع</button><div style="flex:1"></div></div>
+    <h3>افتتاح ${esc(label)}</h3>
+    <div class="sheet-sub num">${esc(hmLabel(h.startedAt))}${h.finishedAt ? ' · إنهاء ' + esc(hmLabel(h.finishedAt)) : ' · مكتملش'}</div>
+    <div class="preview" id="op-hist-text">${esc(openingSummaryText(h))}</div>
+    <div class="btn-row one"><button class="btn" id="op-hist-copy">نسخ الملخص</button></div>
+    <div class="btn-row one"><button class="btn wa" id="op-hist-wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2L4 20z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5"/></svg>إرسال واتساب</button></div>`);
+  SHEET_OP_HIST = String(i);
+}
+function openFinishOpen(){
+  const o = opening();
+  if (!canFinishOpen(o)) { toast(openHintText(o)); return; }
+  o.finishedAt = nowHM();
+  openPushHist(o);
+  save(); renderOpening();
+  toast('اتقفل الافتتاح');
+}
+function openNewOpening(){
+  const o = opening();
+  if (o.finishedAt) openPushHist(o);
+  DB.opening = { date: today(), manager: o.manager || '', startedAt: nowHM(), items: {}, finishedAt: null, history: o.history || [] };
+  save(); renderOpening();
+  toast('افتتاح جديد');
+}
+function openBackup(){
+  const o = opening();
+  downloadFile('shams-baron-opening-' + today() + '.json', JSON.stringify({ app: 'shams-baron', kind: 'opening', opening: o }, null, 2), 'application/json');
+  toast('اتحفظت النسخة');
+}
+function openRestoreFile(text){
+  let data;
+  try { data = JSON.parse(text); } catch (e) { toast('الملف مش صالح'); return; }
+  const src = data && data.opening ? data.opening : (data && data.items ? data : null);
+  if (!src || !src.items) { toast('الملف مش نسخة افتتاح'); return; }
+  const keepHist = (DB.opening && Array.isArray(DB.opening.history)) ? DB.opening.history : [];
+  DB.opening = {
+    date: src.date || today(), manager: src.manager || '', startedAt: src.startedAt || nowHM(),
+    items: src.items || {}, finishedAt: src.finishedAt || null,
+    history: Array.isArray(src.history) && src.history.length ? src.history : keepHist
+  };
+  save(); renderOpening();
+  toast('اتسترجع الافتتاح');
+}
+
+function opSync(){
+  const o = opening();
+  const hint = $('#op-hint'); if (hint) hint.textContent = openHintText(o);
+  const btn = $('#op-finish'); if (btn) btn.disabled = !canFinishOpen(o);
+}
+
 /* ============ settings / data ============ */
 function csvCell(v){
   const s = String(v == null ? '' : v);
@@ -1830,6 +2147,7 @@ document.addEventListener('click', e => {
     if (TAB === 'wa') renderWa();
     if (TAB === 'loyalty') renderLoyalty();
     if (TAB === 'calc') renderCalc();
+    if (TAB === 'opening') renderOpening();
     return;
   }
 
@@ -1848,6 +2166,33 @@ document.addEventListener('click', e => {
     const txt = daySummaryText();
     waLogAdd({ id: 'day', name: 'ملخص اليوم', text: txt, phone: '' });
     openWhatsApp(txt); return;
+  }
+
+  /* --- opening --- */
+  const opOk = e.target.closest('[data-op-ok]');
+  if (opOk) { openRec(opening(), opOk.dataset.opOk).s = 'ok'; save(); renderOpening(); return; }
+  const opBad = e.target.closest('[data-op-bad]');
+  if (opBad) { openRec(opening(), opBad.dataset.opBad).s = 'bad'; save(); renderOpening(); return; }
+  if (e.target.closest('#op-finish')) { openFinishOpen(); return; }
+  if (e.target.closest('#op-new')) { openNewOpening(); return; }
+  if (e.target.closest('#op-backup')) { openBackup(); return; }
+  if (e.target.closest('#op-restore')) { const f = $('#op-file'); if (f) f.click(); return; }
+  if (e.target.closest('#op-wa')) {
+    const txt = openingSummaryText();
+    waLogAdd({ id: 'opening', name: 'ملخص الافتتاح', text: txt, phone: '' });
+    openWhatsApp(txt); return;
+  }
+  const opHist = e.target.closest('[data-op-hist]');
+  if (opHist) { openHistSheet(Number(opHist.dataset.opHist)); return; }
+  if (e.target.closest('#op-hist-copy')) {
+    const h = (opening().history || [])[Number(SHEET_OP_HIST)];
+    if (h) copyText(openingSummaryText(h));
+    return;
+  }
+  if (e.target.closest('#op-hist-wa')) {
+    const h = (opening().history || [])[Number(SHEET_OP_HIST)];
+    if (h) { const t = openingSummaryText(h); waLogAdd({ id: 'opening', name: 'ملخص الافتتاح', text: t, phone: '' }); openWhatsApp(t); }
+    return;
   }
 
   /* --- calc --- */
@@ -2109,6 +2454,12 @@ document.addEventListener('input', e => {
   if (el.id === 's-target') { DB.settings.target = el.value; save(); rerenderKeepFocus(); return; }
   if (el.id === 's-volume') { DB.settings.volume = el.value; save(); rerenderKeepFocus(); return; }
 
+  /* opening fields */
+  if (el.id === 'op-manager') { opening().manager = el.value; save(); return; }
+  if (el.id === 'op-start') { opening().startedAt = el.value; save(); return; }
+  if (el.dataset && el.dataset.opNote) { openRec(opening(), el.dataset.opNote).note = el.value; save(); opSync(); return; }
+  if (el.dataset && el.dataset.opOwner) { openRec(opening(), el.dataset.opOwner).owner = el.value; save(); opSync(); return; }
+
   /* whatsapp fields */
   if (el.dataset.wav) {
     const id = SHEET_WA;
@@ -2132,6 +2483,13 @@ document.addEventListener('change', e => {
   if (el.dataset && el.dataset.f && el.tagName === 'SELECT') {
     const d = activeDish();
     if (d) { d.items[Number(el.dataset.i)][el.dataset.f] = el.value; save(); rerenderKeepFocus(); }
+    return;
+  }
+  if (el.id === 'op-start') { opening().startedAt = el.value; save(); return; }
+  if (el.id === 'op-file' && el.files && el.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => openRestoreFile(String(fr.result));
+    fr.readAsText(el.files[0]);
     return;
   }
   if (el.id === 'import-file' && el.files && el.files[0]) {
