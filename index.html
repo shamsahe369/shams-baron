@@ -249,6 +249,7 @@ nav button.on{color:var(--accent)}
 .linkbox{background:#F1F3EE;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:11px;color:var(--muted);word-break:break-all;direction:ltr;text-align:left;max-height:64px;overflow:auto}
 .ing-row{display:grid;grid-template-columns:1fr 1fr 88px;gap:6px;margin-top:6px}
 .ing-row input,.ing-row select{width:100%;min-width:0}
+.badge2{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--bad-soft);color:var(--bad);vertical-align:middle;margin-inline-start:4px}
 
 </style>
 </head>
@@ -563,6 +564,24 @@ const WA_MODELS = [
 استخدم كود: {الكود}
 
 العرض ليك أنت بس، ومش بيتكرر.` },
+
+  { id: "reward", name: "مكافأة عميل", desc: "إبلاغ العميل إن مكافأته جاهزة", kind: "loyalty",
+    vars: ["اسم_العميل", "الفرع", "النقاط", "المكافأة"],
+    body:
+`أهلاً {اسم_العميل}،
+
+عندك {النقاط} نقطة في {الفرع}، ومكافأتك جاهزة: {المكافأة}.
+قولها للكاشير في زيارتك الجاية.
+
+نورتنا، ومستنيينك.` },
+
+  { id: "points", name: "تذكير بالنقاط", desc: "تذكير العميل بنقاطه والفاضل للمكافأة", kind: "loyalty",
+    vars: ["اسم_العميل", "الفرع", "النقاط", "الفاضل", "المكافأة"],
+    body:
+`أهلاً {اسم_العميل}،
+
+عندك {النقاط} نقطة في {الفرع}، وفاضل {الفاضل} على {المكافأة}.
+نورتنا آخر مرة، ومستنيينك تاني.` },
 
   { id: "stock", name: "تنبيه نقص مخزون", desc: "تنبيه تشغيلي لحد الأمان",
     vars: ["الفرع", "الصنف", "الكمية_المتبقية", "الحد_الأدنى"],
@@ -1520,6 +1539,9 @@ function openCustomer(id){
       <button class="btn wa" id="c-wa-reward">رسالة مكافأة</button>
       <button class="btn" id="c-wa-remind">تذكير بالنقاط</button>
     </div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="linkbtn" id="c-wa-edit">تعديل الرسالة قبل الإرسال</button>
+    </div>
     <div class="btn-row" style="margin-top:8px">
       <button class="btn" id="c-edit">تعديل البيانات</button>
       <button class="btn" id="c-del" style="color:var(--bad)">حذف</button>
@@ -1560,25 +1582,38 @@ function openLoyaltySettings(){
     </div>
     <div class="btn-row one"><button class="btn primary" id="l-save">حفظ القواعد</button></div>`);
 }
+function custVars(id){
+  const L = loyalty(), c = L.customers.find(x => x.id === id); if (!c) return {};
+  const pts = num(c.points), rc = rewardCost();
+  return {
+    'اسم_العميل': c.name || '',
+    'الفرع': DB.settings.place || '',
+    'النقاط': fmt(pts),
+    'الفاضل': fmt(Math.max(0, rc - pts)),
+    'المكافأة': L.reward || 'مكافأة'
+  };
+}
 function custWaText(id, kind){
-  const L = loyalty(), c = L.customers.find(x => x.id === id); if (!c) return '';
-  const pts = num(c.points), rc = rewardCost(), place = DB.settings.place || '';
-  const reward = L.reward || 'مكافأة';
-  const who = c.name || '';
-  if (kind === 'reward') {
-    return 'أهلاً ' + who + (place ? '، من ' + place : '') + '.\n\nمبروك! مكافأتك جاهزة: ' + reward + '.\nقولها للكاشير في زيارتك الجاية، ومستنيينك.';
-  }
-  const left = Math.max(0, rc - pts);
-  return 'أهلاً ' + who + (place ? '، من ' + place : '') + '.\n\nعندك ' + pts + ' نقطة، وفاضل ' + left + ' نقطة على ' + reward + '.\nنورتنا آخر مرة ' + (c.last ? new Date(c.last + 'T00:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) : '') + '، مستنيينك تاني.';
+  const tpl = kind === 'reward' ? 'reward' : 'points';
+  return waText(tpl, custVars(id));
+}
+function openWaForCustomer(tplId, custId){
+  const v = custVars(custId);
+  DB.wa[tplId] = Object.assign({}, DB.wa[tplId] || {}, v);
+  save();
+  openWa(tplId);
+  const c = loyalty().customers.find(x => x.id === custId);
+  const ph = document.getElementById('wa-phone');
+  if (ph && c) { ph.value = c.phone || ''; ph.dispatchEvent(new Event('input', { bubbles: true })); }
 }
 function sendCustWa(id, kind){
   const c = loyalty().customers.find(x => x.id === id); if (!c) return;
-  const txt = custWaText(id, kind);
-  waLogAdd({ id: 'loyalty-' + kind, name: (kind === 'reward' ? 'مكافأة · ' : 'تذكير نقاط · ') + (c.name || ''), text: txt, phone: c.phone || '' });
+  const tpl = kind === 'reward' ? 'reward' : 'points';
+  const txt = waText(tpl, custVars(id));
+  waLogAdd({ id: tpl, name: (waModel(tpl) ? waModel(tpl).name : 'رسالة') + ' · ' + (c.name || ''), text: txt, phone: c.phone || '' });
   openWhatsApp(txt, c.phone);
   if (TAB === 'wa') renderWa();
 }
-
 /* ============ settings / data ============ */
 function csvCell(v){
   const s = String(v == null ? '' : v);
@@ -1809,7 +1844,11 @@ document.addEventListener('click', e => {
     if (confirm('تصفير بنود اليوم؟')) { DB.day[today()] = { done: {}, note: '' }; save(); renderDay(); }
     return;
   }
-  if (e.target.closest('#day-wa')) { openWhatsApp(daySummaryText()); return; }
+  if (e.target.closest('#day-wa')) {
+    const txt = daySummaryText();
+    waLogAdd({ id: 'day', name: 'ملخص اليوم', text: txt, phone: '' });
+    openWhatsApp(txt); return;
+  }
 
   /* --- calc --- */
   const cv = e.target.closest('[data-cview]');
@@ -1860,7 +1899,12 @@ document.addEventListener('click', e => {
     }
     return;
   }
-  if (e.target.closest('#dish-share')) { openWhatsApp(dishShareText()); return; }
+  if (e.target.closest('#dish-share')) {
+    const txt = dishShareText();
+    const d0 = activeDish();
+    waLogAdd({ id: 'dish', name: 'طبق · ' + (d0 ? d0.name : ''), text: txt, phone: '' });
+    openWhatsApp(txt); return;
+  }
 
   /* --- templates --- */
   const cat = e.target.closest('[data-cat]');
@@ -1893,7 +1937,12 @@ document.addEventListener('click', e => {
     DB.tpl[id][periodKey(tp.cadence)] = { checked: {}, notes: {} };
     save(); openTemplate(id); return;
   }
-  if (e.target.closest('#tpl-share')) { openWhatsApp(tplShareText(SHEET_TPL)); return; }
+  if (e.target.closest('#tpl-share')) {
+    const txt = tplShareText(SHEET_TPL);
+    const tp = OPS_TEMPLATES.find(x => x.id === SHEET_TPL);
+    waLogAdd({ id: 'tpl', name: 'قالب · ' + (tp ? tp.name : ''), text: txt, phone: '' });
+    openWhatsApp(txt); return;
+  }
 
   /* --- whatsapp --- */
   const wa = e.target.closest('[data-wa]');
@@ -1944,6 +1993,7 @@ document.addEventListener('click', e => {
   }
   if (e.target.closest('#c-wa-reward')) { sendCustWa(SHEET_CUST, 'reward'); return; }
   if (e.target.closest('#c-wa-remind')) { sendCustWa(SHEET_CUST, 'remind'); return; }
+  if (e.target.closest('#c-wa-edit')) { openWaForCustomer('reward', SHEET_CUST); return; }
   if (e.target.closest('#c-consent')) {
     const c = loyalty().customers.find(x => x.id === SHEET_CUST);
     if (c) { c.consent = c.consent === true ? false : true; save(); openCustomer(c.id); }
